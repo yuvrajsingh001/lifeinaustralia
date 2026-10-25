@@ -4,7 +4,7 @@ import { BRAND } from "@/lib/brand";
 export const SITE_NAME = BRAND.name;
 
 /** Intended public origin. Override with NEXT_PUBLIC_SITE_URL if the host changes. */
-export const CANONICAL_SITE_URL = "https://www.lifeinaustralia.com.au";
+export const CANONICAL_SITE_URL = "https://lifeinaustralia.com.au";
 
 export const SITE_DESCRIPTION =
   "Practical guides, official resources and useful finds for studying, working and living in Australia. For international students and new arrivals.";
@@ -39,7 +39,12 @@ export const FINANCE_WARNING_BODY =
 
 export function getSiteUrl(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (configured) return configured.replace(/\/$/, "");
+  if (configured) {
+    const origin = configured.replace(/\/$/, "");
+    // Keep existing deployment settings from emitting the redirecting www host.
+    if (/^https?:\/\/(?:www\.)?lifeinaustralia\.com\.au$/i.test(origin)) return CANONICAL_SITE_URL;
+    return origin;
+  }
   return CANONICAL_SITE_URL;
 }
 

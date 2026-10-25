@@ -1,8 +1,8 @@
 # Development
 
-How to run and extend NewToAus. The public page is the README.
+How to run and extend Life in Australia. The public page is the README.
 
-The intended public origin is `https://newtoaus.com.au`. That domain is not registered yet. Until it is, `NEXT_PUBLIC_SITE_URL` can point at whatever host is actually serving the site. If the variable is unset, canonical URLs use `https://newtoaus.com.au`.
+The public origin is `https://lifeinaustralia.com.au`. Canonicals, share previews, structured data and the sitemap use this apex domain. An existing `www` production environment value is normalised to the apex; other hosts can be used for separate environments.
 
 ## Run it
 
@@ -21,7 +21,7 @@ Copy `.env.example` to `.env.local` when you need the IndexNow key. `.env.local`
 
 1. Push this project to a Git repository.
 2. Import it on Vercel. Framework preset: **Next.js**. No build command changes.
-3. Set `NEXT_PUBLIC_SITE_URL` to the origin that is actually live, for example `https://newtoaus.com.au` once the domain resolves. Canonical URLs, the sitemap, and Open Graph tags use that origin. `metadataBase` is set from the same value.
+3. Set `NEXT_PUBLIC_SITE_URL` to the origin that is actually live, `https://lifeinaustralia.com.au`. Canonical URLs, the sitemap, and Open Graph tags use that origin. `metadataBase` is set from the same value.
 4. Set `INDEXNOW_KEY` before the deploy that should serve `/indexnow.txt`. The key is 8 to 128 letters, numbers, or dashes. Leave it unset and that URL 404s.
 
 `npm run build` is what Vercel runs.
@@ -35,8 +35,8 @@ The domain has to resolve before either tool can verify it.
 **Google Search Console**
 
 1. Open [Google Search Console](https://search.google.com/search-console) and add a property.
-2. A Domain property needs a DNS TXT record at the registrar. A URL-prefix property for `https://newtoaus.com.au` can be verified with an HTML file in `public/`, or a meta tag in `app/layout.tsx`. Use the token Google gives you. Do not invent one.
-3. After it verifies, submit the sitemap: `https://newtoaus.com.au/sitemap.xml`.
+2. A Domain property needs a DNS TXT record at the registrar. A URL-prefix property for `https://lifeinaustralia.com.au` can be verified with an HTML file in `public/`, or a meta tag in `app/layout.tsx`. Use the token Google gives you. Do not invent one.
+3. After it verifies, submit the sitemap: `https://lifeinaustralia.com.au/sitemap.xml`.
 4. Use URL inspection on a topic page, for example `/topics/visas`, and confirm the fetched HTML contains the H1, the opening answer, and the official links.
 
 **Bing Webmaster Tools**
@@ -44,7 +44,7 @@ The domain has to resolve before either tool can verify it.
 1. Open [Bing Webmaster Tools](https://www.bing.com/webmasters) and add the same site.
 2. You can import a verified Google Search Console property, or verify with the XML file or meta tag Bing shows you.
 3. Submit the same sitemap.
-4. IndexNow tells Bing (and other IndexNow engines) about changed URLs. Generate a key from [Bing’s IndexNow setup](https://www.bing.com/indexnow/getstarted), put it in `INDEXNOW_KEY` on the host, and redeploy. Check that `https://newtoaus.com.au/indexnow.txt` returns only that key.
+4. IndexNow tells Bing (and other IndexNow engines) about changed URLs. Generate a key from [Bing’s IndexNow setup](https://www.bing.com/indexnow/getstarted), put it in `INDEXNOW_KEY` on the host, and redeploy. Check that `https://lifeinaustralia.com.au/indexnow.txt` returns only that key.
 5. From a checkout that has the key in the environment, submit every public URL once with `npm run indexnow -- --all`. Later, `npm run indexnow` submits URLs for files changed since the previous commit. If nothing public changed, it exits 0 without calling the API. Draft articles are not submitted.
 
 `/llms.txt` lists the topic pages for tools that look for that file. It is allowed in `robots.txt` and sent with `X-Robots-Tag: noindex`, so it is not a search result.
@@ -68,7 +68,7 @@ Edit `content/links.ts`. Each entry needs:
 
 Do not put a raw `<a href="https://...">` in a page, component, or article. ESLint and `tests/anchors.test.ts` fail the build if you do. Use `ExternalLink`, or a normal markdown link inside an article (those are rendered through `ExternalLink`).
 
-Topic pages lead with a two or three sentence answer, then a question heading for each group. The answer under a question is one or two sentences and may only restate the topic introduction and the card summaries. `npm test` checks that every group has one question, and that referral links stay in the minority on every topic.
+Work and Study lead with audience reading lists and a simple Tools link. Everyday life has its own reading hub. Official topic information uses a short answer, then a question heading for each group. The answer under a question is one or two sentences and may only restate the topic introduction and the card summaries. `npm test` checks that every group has one question, and that referral links stay in the minority on every topic.
 
 When you re-check the official pages, update `LAST_CHECKED` in `lib/site.ts`. That date is the “Last reviewed” line. Do not change it without opening the links.
 
@@ -89,7 +89,7 @@ Banking, money transfers, and tax and super pages show a general advice warning.
 
 Do **not** commit personal referral codes for Uber, Uber Eats, DoorDash, or banks. `lib/referral-policy.ts` rejects those hosts when the URL contains an invite path or a referral-style query parameter. `npm test` and the page render both run that check.
 
-This version does not link those brands at all. A plain public URL with no code would pass the checker; a code will not.
+Unsponsored sample placements link to public Uber Eats and DoorDash pages without codes. A personal referral code will fail the checker.
 
 Amazon is different. The current URL is `https://www.amazon.com.au/` with no Associate ID. When you have one, put it on that URL (the `tag` parameter is allowed). Keep this sentence, unchanged, in the footer and on the affiliate disclosure page:
 
@@ -116,7 +116,7 @@ affiliateLinks:
     category: product
 coverImage: /images/articles/first-fortnight.svg
 coverAlt: "A timber pier and a small ferry on a river, with a dashed path along the bank."
-coverCredit: "Original illustration for NewToAus"
+coverCredit: "Original illustration for Life in Australia"
 draft: false
 ---
 ```

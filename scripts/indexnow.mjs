@@ -53,7 +53,8 @@ function changedFiles() {
 loadDotEnv();
 
 const all = process.argv.includes("--all");
-const origin = (process.env.NEXT_PUBLIC_SITE_URL || "https://newtoaus.com.au").trim().replace(/\/$/, "");
+const configuredOrigin = (process.env.NEXT_PUBLIC_SITE_URL || "https://lifeinaustralia.com.au").trim().replace(/\/$/, "");
+const origin = /^https?:\/\/(?:www\.)?lifeinaustralia\.com\.au$/i.test(configuredOrigin) ? "https://lifeinaustralia.com.au" : configuredOrigin;
 const topics = topicSlugs();
 const articles = publishedSlugs();
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ExternalLink } from "@/components/external-link";
@@ -14,7 +15,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { formatAuDate, LAST_CHECKED, SITE_NAME } from "@/lib/site";
 import { faqJsonLd } from "@/lib/structured-data";
 import type { ResourceLink } from "@/lib/types";
-import { TopicTools } from "@/components/tools-grid";
+import { ReadingSection } from "@/components/reading-section";
 
 export const instant = false;
 
@@ -73,9 +74,11 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
           </p>
         </div>
         <h1 className="mt-4 max-w-3xl text-4xl leading-tight tracking-tight md:text-5xl">{topic.title}</h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed opacity-90">{guide.directAnswer}</p>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed opacity-90">{topic.slug === "study" ? "Arriving, finding a room and settling into student life. Start with the practical guides below, then explore official course and provider information." : topic.slug === "jobs" ? "From your first application to your first payslip. Practical guides for students and new arrivals looking for work in Australia." : guide.directAnswer}</p>
       </header>
-      <TopicTools topic={topic.slug} />
+      {topic.slug === "study" || topic.slug === "jobs" ? <ReadingSection section={topic.slug === "jobs" ? "work" : "study"} /> : <p className="mt-6"><Link href="/tools" className="font-semibold text-primary underline underline-offset-4">Looking for calculators and planners? Visit Tools →</Link></p>}
+
+      <div className="official-section-heading"><p className="section-label">When you need the original source</p><h2>Official information & useful links</h2></div>
 
       {topic.finance ? (
         <div className="mt-8">

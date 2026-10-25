@@ -9,9 +9,9 @@ import "./home.css";
 import "./home-identity.css";
 
 const pathways = [
-  { title: "Study in Australia", question: "Here to study?", description: "Courses, providers and student support.", href: "/topics/study", image: "photo-1541339907198-e08756dedf3f", alt: "Graduates celebrating together outdoors" },
+  { title: "Study in Australia", question: "Here to study?", description: "Arrival, accommodation and campus life.", href: "/topics/study", image: "photo-1541339907198-e08756dedf3f", alt: "Graduates celebrating together outdoors" },
   { title: "Work in Australia", question: "Ready to work?", description: "Your rights, finding work and getting paid.", href: "/topics/jobs", image: "photo-1497366811353-6870744d04b2", alt: "A bright shared office and working space" },
-  { title: "Everyday life", question: "Getting settled?", description: "Renting, health and getting around.", href: "/resources#everyday-life", image: "photo-1501569420805-e4dd535ec970", alt: "A wall covered in colourful street art in Melbourne" },
+  { title: "Everyday life", question: "Getting settled?", description: "A home, a routine and weekends worth exploring.", href: "/everyday", image: "photo-1501569420805-e4dd535ec970", alt: "A wall covered in colourful street art in Melbourne" },
 ];
 
 export default function HomePage() {
@@ -43,7 +43,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="promotions" className="home-promotions" aria-labelledby="promotions-title"><div className="home-sectionHeading"><p className="home-kicker">Food, work & everyday extras</p><h2 id="promotions-title">Worth a look.</h2><p className="home-promotionIntro">Sample promotions showing the kind of useful services we’ll feature.</p></div><PromotionCards /></section>
+      <section id="promotions" className="home-promotions" aria-labelledby="promotions-title"><div className="home-sectionHeading"><p className="home-kicker">Food, work & everyday extras</p><h2 id="promotions-title">Worth a look.</h2><p className="home-promotionIntro">Unsponsored examples of the kinds of services we’ll feature.</p></div><PromotionCards /><Link href="/offers" className="home-textLink mt-6">Explore all offers <ArrowRight size={18} aria-hidden="true" /></Link></section>
 
       <section className="home-arrival" aria-labelledby="arrival-title">
         <div className="home-arrivalNumber" aria-hidden="true"><Mark className="home-arrivalMark" /><strong>G’day.</strong><span>Let’s get the basics sorted.</span></div>

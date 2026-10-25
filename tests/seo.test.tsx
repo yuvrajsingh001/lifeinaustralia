@@ -26,6 +26,19 @@ vi.mock("next/link", async () => {
 });
 
 describe("robots", () => {
+  it("normalises the public www origin and advertises the working resource search", () => {
+    const previous = process.env.NEXT_PUBLIC_SITE_URL;
+    try {
+      process.env.NEXT_PUBLIC_SITE_URL = "https://www.lifeinaustralia.com.au/";
+      expect(getSiteUrl()).toBe("https://lifeinaustralia.com.au");
+      const website = siteGraph()["@graph"].find(item => item["@type"] === "WebSite");
+      expect(website?.potentialAction?.target).toBe("https://lifeinaustralia.com.au/resources?q={search_term_string}");
+      expect(JSON.stringify(siteGraph())).not.toContain("www.lifeinaustralia.com.au");
+    } finally {
+      if (previous === undefined) delete process.env.NEXT_PUBLIC_SITE_URL;
+      else process.env.NEXT_PUBLIC_SITE_URL = previous;
+    }
+  });
   it("allows search and AI crawlers, and disallows only the private paths", () => {
     const body = robots();
     const rules = Array.isArray(body.rules) ? body.rules : [body.rules];
@@ -180,7 +193,7 @@ describe("llms.txt and IndexNow", () => {
     expect(paths).toContain("/articles/first-fortnight-brisbane");
     expect(paths).toContain("/about");
     expect(paths).not.toContain("/articles/draft-pipeline-fixture");
-    expect(absoluteUrls("https://newtoaus.com.au", ["/"])).toEqual(["https://newtoaus.com.au/"]);
+    expect(absoluteUrls("https://lifeinaustralia.com.au", ["/"])).toEqual(["https://lifeinaustralia.com.au/"]);
     expect(getSiteUrl() === CANONICAL_SITE_URL || getSiteUrl().startsWith("https://")).toBe(true);
   });
 });

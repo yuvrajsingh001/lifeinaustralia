@@ -24,6 +24,8 @@ export function GET() {
     "",
     `- [Resources](${absoluteUrl("/resources")})`,
     `- [Tools](${absoluteUrl("/tools")})`,
+    `- [Everyday life](${absoluteUrl("/everyday")})`,
+    `- [Offers — unsponsored previews](${absoluteUrl("/offers")})`,
     `- [Useful finds](${absoluteUrl("/useful-finds")})`,
     `- [The Life Letter](${absoluteUrl("/newsletter")})`,
     `- [About](${absoluteUrl("/about")})`,

@@ -11,7 +11,7 @@ Reviewed Overseas Students Australia homepage, Resources, Explore OZ and its nav
 ## Implemented in this preview
 - Consistent Electric identity on topic, resource, guide, newsletter, commercial and information pages.
 - Tools hub linked from navigation and Resources.
-- Contextual tools on Jobs, Visas, Arriving, Study and Tax/Super topics.
+- Contextual tools on Jobs, Visas, Arriving, Study and Tax/Super topics. Superseded in the audience-content round: topic pages now use a simple Tools link so reading leads the experience.
 - Official Fair Work minimum-pay calculator and Home Affairs VEVO links.
 - Local fortnight-hours planner and gross-pay estimator, clearly separated from entitlement checks.
 - Larger body text, labels and controls, especially on mobile.

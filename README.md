@@ -1,54 +1,53 @@
 # Life in Australia
 
-![Life in Australia](public/brand/logo.png)
+Practical guides, official resources and useful finds for international students and new arrivals.
 
-Guides, official resources and useful finds for international students and new arrivals. Study, work and get more out of life in Australia.
+**[lifeinaustralia.com.au](https://lifeinaustralia.com.au)**
 
-**[newtoaus.com.au](https://newtoaus.com.au)**
+## Explore the site
 
-## What you can do
+- **[Study](https://lifeinaustralia.com.au/topics/study):** arrival, accommodation, campus life and a first-month budget.
+- **[Work](https://lifeinaustralia.com.au/topics/jobs):** applications, first shifts, workplace rights and delivery work.
+- **[Everyday life](https://lifeinaustralia.com.au/everyday):** renting, living costs, money transfers and exploring your new city.
+- **[Resources](https://lifeinaustralia.com.au/resources):** a searchable official-source index. Search links use `/resources?q=...`.
+- **[Visas](https://lifeinaustralia.com.au/topics/visas)** and the **[arrival checklist](https://lifeinaustralia.com.au/topics/arriving)** are in the header and mobile menu.
+- **[Tools](https://lifeinaustralia.com.au/tools):** an hours planner and gross-pay estimator, plus links to Fair Work and VEVO. On-site results are arithmetic estimates, not entitlement or visa assessments.
+- **[Offers](https://lifeinaustralia.com.au/offers):** unsponsored examples across accommodation, gig work, travel and transfers. Membership, exclusive benefits and coupon redemption are previews only.
 
-- **Browse nine topics.** Visas and work rights, arriving, banking and money transfers, tax and super, jobs, housing, health, study, and transport.
-- **Open the official page.** Each card leaves this site for the government or public page it names — Home Affairs, the Tax Office, Fair Work, a state tenancy office, and the rest.
-- **Follow the first week.** The Resources page includes an arrival checklist and a searchable official-source index.
-- **Read a guide.** Short articles point back to those same official pages. The first one is a fortnight in Brisbane.
+## Current design
 
-## The site
+Electric blue, lemon, coral and lilac, with bold sans-serif type and readable mobile text. These screenshots show the current local implementation.
 
 ### Homepage
 
-![Life in Australia homepage: the headline, a search field, and the ferry illustration.](docs/homepage-desktop.png)
+![Life in Australia homepage with Sydney Harbour and Study, Work and Everyday pathways.](docs/homepage-desktop.png)
 
-### A topic — visas and work rights
+### Study and practical guides
 
-![The visas topic, with Home Affairs links and the date each one was checked.](docs/topic-desktop.png)
+![Study reading list and unsponsored accommodation sidebar.](docs/topic-desktop.png)
 
-[Visas and work rights](https://newtoaus.com.au/topics/visas)
+### Article and sidebar placement
 
-### A guide — the first fortnight in Brisbane
-
-![The Brisbane fortnight guide, with its river illustration and published date.](docs/article-desktop.png)
-
-[Read the guide](https://newtoaus.com.au/articles/first-fortnight-brisbane)
+![Accommodation guide with an unsponsored sample sidebar.](docs/article-desktop.png)
 
 ### On a phone
 
-![The Life in Australia homepage on a phone, with the same headline and illustration.](docs/homepage-mobile.png)
+![Life in Australia homepage on a phone.](docs/homepage-mobile.png)
 
-## Why trust it
+## Information and commercial labels
 
-- **Official sources.** The pages are the public ones. Life in Australia does not calculate visa points, and it does not give advice.
-- **Last-checked dates.** Every link shows when it was reviewed. The index was last checked on 24 October 2026.
-- **General information only.** This is not migration, tax, financial, or legal advice, and it does not consider your visa or circumstances. If this site and an official page disagree, follow the official page. The full note is on the [disclaimer](https://newtoaus.com.au/disclaimer).
+Official links name their source and review date. Guides link back to primary sources. General information does not consider individual circumstances; read the [disclaimer](https://lifeinaustralia.com.au/disclaimer).
 
-## About
+Sample brand placements are explicitly unsponsored. Real commercial links are labelled separately. Financial affiliate links remain disabled. The monthly Life Letter is a preview until a signup provider is configured.
 
-Kept by Yuvraj in Brisbane, where he lives as an international migrant.
+## Development
 
-[Development](docs/DEVELOPMENT.md)
+Next.js 16, React 19, TypeScript, Tailwind CSS and MDX. Start locally with `npm install` and `npm run dev`, then open `http://127.0.0.1:3847`. Run `npm test` and `npm run build` before release.
 
-## Brand and community
+The public origin is `https://lifeinaustralia.com.au`. Metadata, structured data, share previews and the sitemap use the same URL helper; an old production `www` environment value is normalised to the apex domain.
 
-- The Life Letter is a monthly newsletter preview; email collection starts only after a hosted signup provider is configured.
-- Uber Eats and DoorDash promotional placements are labelled samples, using public provider URLs.
-- Brand assets and usage: [brand guide](docs/brand-guide.md).
+- [Development and deployment](docs/DEVELOPMENT.md)
+- [Brand guide](docs/brand-guide.md)
+- [Audience content and offers research](docs/research/audience-content-and-offers.md)
+
+Maintained by Yuvraj in Brisbane.

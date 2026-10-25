@@ -33,7 +33,7 @@ export function siteGraph() {
         publisher: { "@id": `${url}/#organization` },
         potentialAction: {
           "@type": "SearchAction",
-          target: `${url}/?q={search_term_string}`,
+          target: `${url}/resources?q={search_term_string}`,
           "query-input": "required name=search_term_string",
         },
       },

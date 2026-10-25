@@ -3,6 +3,8 @@ export const STATIC_PATHS = [
   "/",
   "/articles",
   "/resources",
+  "/everyday",
+  "/offers",
   "/tools",
   "/tools/work-hours",
   "/tools/pay-estimator",

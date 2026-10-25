@@ -6,14 +6,15 @@ afterEach(cleanup);
 describe("work planning tools",()=>{
   it("totals decimal shifts and compares only against a reader-entered limit",()=>{
     render(<WorkHoursPlanner/>);
+    expect(screen.getByRole("link",{name:"Read the disclaimer"})).toHaveAttribute("href","/disclaimer");
     fireEvent.change(screen.getByLabelText("Week 1 Monday hours"),{target:{value:"12.5"}});
     fireEvent.change(screen.getByLabelText("Week 2 Tuesday hours"),{target:{value:"10"}});
     expect(screen.getByText("22.5 hours")).toBeInTheDocument();
-    expect(screen.queryByText(/hours remaining against/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/arithmetic comparison/)).not.toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Optional: your confirmed fortnight limit"),{target:{value:"24"}});
-    expect(screen.getByText("1.5 hours remaining against the limit you entered.")).toBeInTheDocument();
+    expect(screen.getByText("Your planned total is 1.5 hours less than the comparison figure you entered. This is an arithmetic comparison, not a visa compliance assessment.")).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Optional: your confirmed fortnight limit"),{target:{value:"20"}});
-    expect(screen.getByText("2.5 hours above the limit you entered.")).toBeInTheDocument();
+    expect(screen.getByText("Your planned total is 2.5 hours more than the comparison figure you entered. This is an arithmetic comparison, not a visa compliance assessment.")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button",{name:"Reset planner"}));
     expect(screen.getByText("0 hours")).toBeInTheDocument();
     expect(screen.getByLabelText("Optional: your confirmed fortnight limit")).toHaveValue(null);
@@ -25,6 +26,7 @@ describe("work planning tools",()=>{
   });
   it("estimates gross pay and does not present a result before inputs are supplied",()=>{
     render(<PayEstimator/>);
+    expect(screen.getByRole("link",{name:"Read the disclaimer"})).toHaveAttribute("href","/disclaimer");
     expect(screen.getByText("Enter a rate and hours")).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Hourly rate (AUD)"),{target:{value:"30.5"}});
     fireEvent.change(screen.getByLabelText("Paid hours in one week"),{target:{value:"20"}});

@@ -7,6 +7,8 @@ const pages = [
   ["About us", "/about"],
   ["The Life Letter", "/newsletter"],
   ["Useful finds", "/useful-finds"],
+  ["Offers", "/offers"],
+  ["Everyday life", "/everyday"],
   ["Guides", "/articles"],
   ["Resources", "/resources"],
   ["Tools", "/tools"],

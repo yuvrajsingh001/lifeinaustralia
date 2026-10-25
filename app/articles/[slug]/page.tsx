@@ -5,6 +5,8 @@ import { AffiliateList } from "@/components/affiliate-list";
 import { ArticleBody } from "@/components/article-body";
 import { ArticleByline } from "@/components/article-byline";
 import { ArticleCover } from "@/components/article-cover";
+import { OfferSidebar } from "@/components/offer-sidebar";
+import type { ReadingSection } from "@/content/reading";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FinanceWarning } from "@/components/finance-warning";
 import { JsonLd } from "@/components/json-ld";
@@ -44,9 +46,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const article = publishedArticles(await readArticles()).find((item) => item.slug === slug);
   if (!article) notFound();
   const topic = topics.find((item) => item.slug === article.topic);
+  const readingSection = (["study", "work", "everyday"] as ReadingSection[]).find(section => article.tags.includes(`section-${section}`));
 
   return (
-    <article className="article-page mx-auto max-w-3xl px-4 py-10">
+    <article className={`article-page mx-auto ${readingSection ? "article-with-sidebar max-w-6xl" : "max-w-3xl"} px-4 py-10`}>
       <Breadcrumbs
         items={[
           { name: "Home", path: "/" },
@@ -87,8 +90,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <FinanceWarning />
         </div>
       ) : null}
-      <div className="mt-8">
-        <ArticleBody source={article.body} affiliates={article.affiliateLinks} />
+      <div className={readingSection ? "article-reading-layout mt-8" : "mt-8"}>
+        <div><ArticleBody source={article.body} affiliates={article.affiliateLinks} /></div>
+        {readingSection ? <OfferSidebar section={readingSection} /> : null}
       </div>
       <AffiliateList links={article.affiliateLinks} />
       <JsonLd data={articleJsonLd(article)} />
