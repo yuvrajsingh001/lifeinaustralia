@@ -13,7 +13,7 @@ export function LinkCard({ link, className }: { link: ResourceLink; className?: 
       href={link.url}
       referral={Boolean(link.referral)}
       className={cn(
-        "group flex items-stretch overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        "resource-card group flex items-stretch overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
         className,
       )}
     >

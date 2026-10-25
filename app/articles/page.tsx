@@ -15,12 +15,12 @@ export default async function ArticlesPage() {
   const articles = publishedArticles(await readArticles());
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
+    <div className="listing-page content-page">
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Guides", path: "/articles" }]} />
       <p className="mt-4 text-xs font-semibold tracking-[0.16em] text-primary uppercase">From the desk</p>
       <h1 className="mt-2 text-4xl tracking-tight md:text-5xl">Guides</h1>
       <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
-        Short pieces that point back at the official pages. A file marked draft never appears here.
+        Practical reads on studying, working and making Australia home. Sample guides are labelled so you can explore the format.
       </p>
       {articles.length === 0 ? (
         <p className="mt-8 rounded-3xl border border-dashed border-border px-4 py-8 text-sm text-muted-foreground">

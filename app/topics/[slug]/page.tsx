@@ -14,6 +14,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { formatAuDate, LAST_CHECKED, SITE_NAME } from "@/lib/site";
 import { faqJsonLd } from "@/lib/structured-data";
 import type { ResourceLink } from "@/lib/types";
+import { TopicTools } from "@/components/tools-grid";
 
 export const instant = false;
 
@@ -60,9 +61,9 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
     .filter((link, index, all) => link.category === "official" && all.findIndex((item) => item.id === link.id) === index);
 
   return (
-    <article className="mx-auto max-w-5xl px-4 py-8 md:py-10">
+    <article className="topic-page content-page mx-auto max-w-5xl px-4 py-8 md:py-10">
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: topic.navTitle, path: `/topics/${topic.slug}` }]} />
-      <header className={`mt-4 rounded-3xl p-6 md:p-8 ${tone.tile}`}>
+      <header className={`topic-hero mt-4 rounded-3xl p-6 md:p-8 ${tone.tile}`}>
         <div className="flex items-center gap-3">
           <span className={`flex size-12 items-center justify-center rounded-2xl ${tone.icon}`}>
             <Icon aria-hidden="true" className="size-6" />
@@ -74,6 +75,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
         <h1 className="mt-4 max-w-3xl text-4xl leading-tight tracking-tight md:text-5xl">{topic.title}</h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed opacity-90">{guide.directAnswer}</p>
       </header>
+      <TopicTools topic={topic.slug} />
 
       {topic.finance ? (
         <div className="mt-8">

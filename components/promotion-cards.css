@@ -4,16 +4,16 @@
 .promotion-dash { background: #ff5a43; color: #fff; }
 .promotion-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .promotion-top strong { font-family: Arial, Helvetica, sans-serif; font-size: 26px; line-height: 1; font-weight: 800; letter-spacing: -.055em; }
-.promotion-top > span { border: 1px solid currentColor; border-radius: 4px; padding: 4px 6px; font-size: 10px; }
+.promotion-top > span { border: 1px solid currentColor; border-radius: 4px; padding: 4px 6px; font-size: 14px; }
 .promotion-body { display: flex; align-items: center; gap: 20px; margin: 25px 0; }
-.promotion-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .06em; margin-bottom: 8px; }
+.promotion-eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .06em; margin-bottom: 8px; }
 .promotion-card h3 { font-family: Arial, Helvetica, sans-serif; font-size: 29px; font-weight: 800; line-height: 1.08; letter-spacing: -.035em; max-width: 310px; }
-.promotion-body p:last-child { margin-top: 12px; font-size: 14px; line-height: 1.55; max-width: 300px; }
+.promotion-body p:last-child { margin-top: 12px; font-size: 16px; line-height: 1.6; max-width: 300px; }
 .promotion-icon { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 80px; height: 80px; border: 2px solid currentColor; border-radius: 50%; transform: rotate(-12deg); }
 .promotion-icon svg { width: 40px; height: 40px; stroke-width: 1.5; }
-.promotion-button { display: inline-flex; gap: 20px; align-items: center; padding: 11px 15px; background: #fff; color: #172138; border: 2px solid #172138; border-radius: 5px; font-size: 13px; font-weight: 700; box-shadow: 2px 2px 0 #172138; }
+.promotion-button { display: inline-flex; gap: 20px; align-items: center; padding: 11px 15px; background: #fff; color: #172138; border: 2px solid #172138; border-radius: 5px; font-size: 16px; font-weight: 700; box-shadow: 2px 2px 0 #172138; }
 .promotion-button:hover { transform: translateY(-1px); }
-.promotion-note { margin-top: 15px; font-size: 10px; line-height: 1.5; }
+.promotion-note { margin-top: 15px; font-size: 14px; line-height: 1.5; }
 @media(max-width:760px) { .promotion-grid { grid-template-columns: 1fr; gap: 24px; } .promotion-card { padding: 22px; } .promotion-icon { width: 62px; height: 62px; } .promotion-icon svg { width: 30px; height: 30px; } .promotion-card h3 { font-size: 26px; } .promotion-body { gap: 14px; } }
 @media(prefers-reduced-motion:reduce) { .promotion-button:hover { transform: none; } }
 

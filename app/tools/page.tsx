@@ -1,0 +1,5 @@
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ToolsGrid } from "@/components/tools-grid";
+import { pageMetadata } from "@/lib/metadata";
+export const metadata=pageMetadata({title:"Tools for life in Australia",description:"Official minimum-pay and visa checks, plus simple work-hours and gross-pay planners.",path:"/tools"});
+export default function ToolsPage(){return <div className="content-page"><Breadcrumbs items={[{name:"Home",path:"/"},{name:"Tools",path:"/tools"}]}/><header className="page-banner"><p className="section-label">Check. Plan. Get sorted.</p><h1>Useful tools for life here.</h1><p>Check minimum pay and visa conditions with the official services. Use our simple planners to organise the numbers.</p></header><ToolsGrid/><div className="source-callout"><h2>Use the right source for the answer.</h2><p>Fair Work’s calculator checks pay against awards and conditions. VEVO shows your current visa conditions. Our on-site tools do arithmetic with the figures you enter; they do not replace those checks.</p></div></div>;}

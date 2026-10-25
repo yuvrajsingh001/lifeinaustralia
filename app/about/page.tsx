@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function AboutPage() {
   return (
-    <article className="mx-auto max-w-2xl px-4 py-10">
+    <article className="reading-page content-page">
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "About", path: "/about" }]} />
       <h1 className="mt-4 font-heading text-4xl tracking-tight md:text-5xl">Hi, I’m {OWNER.name}.</h1>
       <div className="mt-6 space-y-4 text-base leading-relaxed">

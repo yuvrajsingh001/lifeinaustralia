@@ -14,6 +14,7 @@ const navigation = [
   { title: "Work", href: "/topics/jobs" },
   { title: "Everyday life", href: "/resources#everyday-life" },
   { title: "Resources", href: "/resources" },
+  { title: "Tools", href: "/tools" },
   { title: "Useful finds", href: "/useful-finds" },
 ];
 

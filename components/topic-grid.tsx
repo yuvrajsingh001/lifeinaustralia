@@ -16,7 +16,7 @@ export function TopicGrid({ topics, links }: { topics: readonly Topic[]; links: 
             <li key={item.slug} className="rise-in" style={{ animationDelay: `${index * 40}ms` }}>
               <Link
                 href={`/topics/${item.slug}`}
-                className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/50 hover:bg-accent/30 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="topic-tile group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/50 hover:bg-accent/30 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 <span className="flex items-center justify-between">
                   <span className={`flex size-12 items-center justify-center rounded-2xl ${tone.icon}`}>

@@ -79,7 +79,7 @@ export function HomeExplorer({ topics, links }: { topics: readonly Topic[]; link
   }, [links, query, topic, topics]);
 
   return (
-    <div id="search" className="scroll-mt-24">
+    <div id="search" className="resource-search scroll-mt-24">
       <form role="search" className="relative" onSubmit={(event) => event.preventDefault()}>
         <label htmlFor="site-search" className="sr-only">
           Search links and topics

@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { absoluteUrl, getSiteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import { siteGraph } from "@/lib/structured-data";
 import "./globals.css";
+import "./site-identity.css";
 
 const siteUrl = getSiteUrl();
 

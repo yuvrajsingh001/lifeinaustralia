@@ -4,7 +4,7 @@ import { BRAND } from "@/lib/brand";
 export const SITE_NAME = BRAND.name;
 
 /** Intended public origin. Override with NEXT_PUBLIC_SITE_URL if the host changes. */
-export const CANONICAL_SITE_URL = "https://newtoaus.com.au";
+export const CANONICAL_SITE_URL = "https://www.lifeinaustralia.com.au";
 
 export const SITE_DESCRIPTION =
   "Practical guides, official resources and useful finds for studying, working and living in Australia. For international students and new arrivals.";

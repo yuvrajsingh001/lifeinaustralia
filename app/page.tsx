@@ -4,7 +4,9 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { NewsletterPanel } from "@/components/newsletter-panel";
 import { Mark } from "@/components/logo";
 import { PromotionCards } from "@/components/promotion-cards";
+import { HomeDesignReview } from "@/components/home-design-review";
 import "./home.css";
+import "./home-identity.css";
 
 const pathways = [
   { title: "Study in Australia", question: "Here to study?", description: "Courses, providers and student support.", href: "/topics/study", image: "photo-1541339907198-e08756dedf3f", alt: "Graduates celebrating together outdoors" },
@@ -15,6 +17,7 @@ const pathways = [
 export default function HomePage() {
   return (
     <div className="home-page">
+      <HomeDesignReview />
       <section className="home-hero" aria-labelledby="welcome-title">
         <div className="home-heroCopy">
           <p className="home-kicker">Study. Work. Live.</p>

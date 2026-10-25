@@ -12,7 +12,7 @@ export function ArticleCard({ article }: { article: Article }) {
   return (
     <Link
       href={`/articles/${article.slug}`}
-      className="group grid overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-5"
+      className="guide-card group grid overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:grid-cols-5"
     >
       <div className="md:col-span-2">
         {article.coverImage && article.coverAlt ? (

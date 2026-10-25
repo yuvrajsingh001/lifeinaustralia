@@ -26,7 +26,7 @@ export function AffiliateList({ links }: { links: readonly AffiliateLink[] }) {
             <ExternalLink href={link.url} referral className="font-medium text-primary underline-offset-4 hover:underline">
               {link.label}
             </ExternalLink>
-            <span className="rounded-full border border-referral/40 px-2 py-0.5 text-[0.68rem] font-semibold tracking-wide text-referral uppercase">
+            <span className="rounded-full border border-referral/40 px-2 py-0.5 text-sm font-semibold tracking-wide text-referral uppercase">
               Referral link
             </span>
           </li>

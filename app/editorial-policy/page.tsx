@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function EditorialPolicyPage() {
   return (
-    <article className="mx-auto max-w-2xl px-4 py-10">
+    <article className="reading-page content-page">
       <Breadcrumbs
         items={[
           { name: "Home", path: "/" },

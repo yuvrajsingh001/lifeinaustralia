@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function DisclaimerPage() {
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10">
+    <div className="reading-page content-page">
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Disclaimer", path: "/disclaimer" }]} />
       <h1 className="mt-4 text-4xl tracking-tight md:text-5xl">Disclaimer</h1>
       <div className="mt-6">

@@ -9,6 +9,7 @@ const pages = [
   ["Useful finds", "/useful-finds"],
   ["Guides", "/articles"],
   ["Resources", "/resources"],
+  ["Tools", "/tools"],
   ["Contact", "/contact"],
   ["Editorial policy", "/editorial-policy"],
   ["Disclaimer", "/disclaimer"],

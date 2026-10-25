@@ -23,6 +23,7 @@ export function GET() {
     "## About this site",
     "",
     `- [Resources](${absoluteUrl("/resources")})`,
+    `- [Tools](${absoluteUrl("/tools")})`,
     `- [Useful finds](${absoluteUrl("/useful-finds")})`,
     `- [The Life Letter](${absoluteUrl("/newsletter")})`,
     `- [About](${absoluteUrl("/about")})`,
