@@ -4,7 +4,7 @@ import type { ResourceLink } from "@/lib/types";
  * Curated links. Add an object here — do not hard-code URLs in pages.
  *
  * category: "official" | "product" | "telco" | "financial"
- * referral: true labels the card "Referral link" and sets rel="sponsored".
+ * referral: true labels the card "Referral link" and sets rel="sponsored nofollow noopener noreferrer".
  * Financial referrals are hidden while SHOW_FINANCIAL_AFFILIATES is false.
  * Never store a personal Uber, Uber Eats, DoorDash, or bank referral code.
  */
@@ -83,7 +83,7 @@ export const links: ResourceLink[] = [
     id: "points-calculator",
     title: "Points calculator",
     url: "https://immi.homeaffairs.gov.au/help-support/tools/points-calculator",
-    summary: "Home Affairs’ own calculator for points-tested skilled visas. Quay does not duplicate it.",
+    summary: "Home Affairs’ own calculator for points-tested skilled visas. This site does not duplicate it.",
     source: "Department of Home Affairs",
     topic: "visas",
     group: "Skilled visas",

@@ -10,7 +10,7 @@ describe("externalRel", () => {
   });
 
   it("marks referral and affiliate links as sponsored", () => {
-    expect(externalRel(true)).toBe("sponsored noopener noreferrer");
+    expect(externalRel(true)).toBe("sponsored nofollow noopener noreferrer");
   });
 });
 
@@ -32,6 +32,6 @@ describe("ExternalLink", () => {
     );
     const link = screen.getByRole("link", { name: /Amazon Australia/ });
     expect(link).toHaveAttribute("target", "_blank");
-    expect(link).toHaveAttribute("rel", "sponsored noopener noreferrer");
+    expect(link).toHaveAttribute("rel", "sponsored nofollow noopener noreferrer");
   });
 });

@@ -13,7 +13,7 @@ export function TopicGrid({ topics, links }: { topics: readonly Topic[]; links: 
           const tone = topicTones[item.slug];
           const count = links.filter((link) => link.topic === item.slug).length;
           return (
-            <li key={item.slug} className="quay-rise" style={{ animationDelay: `${index * 40}ms` }}>
+            <li key={item.slug} className="rise-in" style={{ animationDelay: `${index * 40}ms` }}>
               <Link
                 href={`/topics/${item.slug}`}
                 className={`flex h-full flex-col rounded-3xl p-5 transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0 ${tone.tile}`}

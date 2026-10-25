@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Newsreader, Source_Sans_3 } from "next/font/google";
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
-import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
+import { absoluteUrl, getSiteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
+import { siteGraph } from "@/lib/structured-data";
 import "./globals.css";
 
 const sourceSans = Source_Sans_3({
@@ -31,11 +33,11 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   authors: [{ name: "Yuvraj" }],
-  alternates: { canonical: "/" },
+  alternates: { canonical: absoluteUrl("/") },
   openGraph: {
     type: "website",
     locale: "en_AU",
-    url: siteUrl,
+    url: absoluteUrl("/"),
     siteName: SITE_NAME,
     title: `${SITE_NAME} — official links for life in Australia`,
     description: SITE_DESCRIPTION,
@@ -49,21 +51,6 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: SITE_NAME,
-    description: SITE_DESCRIPTION,
-    url: siteUrl,
-    inLanguage: "en-AU",
-    publisher: { "@type": "Person", name: "Yuvraj" },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${siteUrl}/?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
-  };
-
   return (
     <html
       lang="en-AU"
@@ -81,7 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <SiteFooter />
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+          <JsonLd data={siteGraph()} />
         </ThemeProvider>
       </body>
     </html>

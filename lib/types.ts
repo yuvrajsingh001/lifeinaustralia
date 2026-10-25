@@ -32,6 +32,13 @@ export type Topic = {
   finance: boolean;
 };
 
+export type TopicQuestion = {
+  question: string;
+  answer: string;
+  /** Link group that follows this answer. "checklist" is the first-month list on Arriving. */
+  group: string;
+};
+
 export type ResourceLink = {
   id: string;
   title: string;
@@ -56,6 +63,8 @@ export type Article = {
   title: string;
   description: string;
   date: string;
+  /** Optional later review date, YYYY-MM-DD. Omit it and the published date stands. */
+  updated?: string;
   topic: TopicSlug;
   tags: string[];
   affiliateLinks: AffiliateLink[];

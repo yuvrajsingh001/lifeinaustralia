@@ -24,7 +24,8 @@ export function ArticleCard({ article }: { article: Article }) {
       <div className="flex flex-col justify-center p-5 md:col-span-3 md:p-8">
         <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
           {article.tags.includes("sample") ? "Sample guide" : "Guide"}
-          {topic ? ` · ${topic.navTitle}` : ""} · {formatAuDate(article.date)}
+          {topic ? ` · ${topic.navTitle}` : ""} ·{" "}
+          {article.updated ? `Updated ${formatAuDate(article.updated)}` : formatAuDate(article.date)}
         </p>
         <p className="mt-2 font-heading text-3xl leading-tight tracking-tight group-hover:text-primary md:text-4xl">
           {article.title}

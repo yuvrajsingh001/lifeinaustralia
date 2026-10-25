@@ -1,8 +1,8 @@
-/**
- * Placeholder name. The public name is not final.
- * Rename the site by changing this constant only — pages read it from here.
- */
-export const SITE_NAME = "Quay";
+/** Public name. Pages, metadata, and JSON-LD read it from here. */
+export const SITE_NAME = "NewToAus";
+
+/** Intended public origin. Override with NEXT_PUBLIC_SITE_URL if the host changes. */
+export const CANONICAL_SITE_URL = "https://newtoaus.com.au";
 
 export const SITE_DESCRIPTION =
   "An index of official Australian pages for international students and new migrants. Visas, tax, rent, health, and work — no calculators and no advice.";
@@ -10,6 +10,11 @@ export const SITE_DESCRIPTION =
 export const OWNER = {
   name: "Yuvraj",
   location: "Brisbane",
+  /** Short public byline. Edit these sentences in place. */
+  bio: [
+    "Yuvraj keeps NewToAus from Brisbane. He lives here as an international migrant, and the notes on this site start from that experience plus the official pages linked throughout.",
+    "This byline is deliberately short. Replace it with your own wording when you want to. Do not add claims about licences, visa outcomes, or personal advice.",
+  ],
 } as const;
 
 /**
@@ -28,16 +33,19 @@ export const LAST_CHECKED = "2026-10-24";
 export const FINANCE_WARNING_TITLE = "General advice warning";
 
 export const FINANCE_WARNING_BODY =
-  "This is general information. It does not take into account your objectives, financial situation, or needs. Quay is not licensed to advise on financial products, tax, or super. Bank accounts, money transfers, and super funds are commercial products. Before you act, read the official page and consider a registered tax agent or a licensed financial adviser.";
+  "This is general information. It does not take into account your objectives, financial situation, or needs. NewToAus is not licensed to advise on financial products, tax, or super. Bank accounts, money transfers, and super funds are commercial products. Before you act, read the official page and consider a registered tax agent or a licensed financial adviser.";
 
 export function getSiteUrl(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (configured) return configured.replace(/\/$/, "");
-  const production = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  if (production) return `https://${production.replace(/^https?:\/\//, "")}`;
-  const vercel = process.env.VERCEL_URL?.trim();
-  if (vercel) return `https://${vercel.replace(/^https?:\/\//, "")}`;
-  return "http://127.0.0.1:3847";
+  return CANONICAL_SITE_URL;
+}
+
+/** Absolute URL for a site path. Home is the origin with a trailing slash. */
+export function absoluteUrl(path = "/"): string {
+  const base = getSiteUrl();
+  if (!path || path === "/") return `${base}/`;
+  return `${base}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
 export function formatAuDate(iso: string): string {

@@ -41,7 +41,7 @@ describe("disclosure surfaces", () => {
     );
     expect(screen.getByRole("link", { name: /Amazon Australia/ })).toHaveAttribute(
       "rel",
-      "sponsored noopener noreferrer",
+      "sponsored nofollow noopener noreferrer",
     );
     expect(screen.queryByRole("link", { name: /Wise/ })).not.toBeInTheDocument();
     expect(screen.getByText(AMAZON_ASSOCIATE_DISCLOSURE)).toBeInTheDocument();

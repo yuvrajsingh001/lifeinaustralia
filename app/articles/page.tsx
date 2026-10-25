@@ -1,27 +1,23 @@
 import type { Metadata } from "next";
 import { ArticleCard } from "@/components/article-card";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { publishedArticles, readArticles } from "@/lib/articles";
+import { pageMetadata } from "@/lib/metadata";
 import { SITE_NAME } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Articles",
+export const metadata: Metadata = pageMetadata({
+  title: "Guides",
   description: `Notes from ${SITE_NAME} on settling in Australia. Drafts are not published.`,
-  alternates: { canonical: "/articles" },
-  openGraph: {
-    title: `Articles · ${SITE_NAME}`,
-    description: `Notes from ${SITE_NAME} on settling in Australia.`,
-    url: "/articles",
-    locale: "en_AU",
-    type: "website",
-  },
-};
+  path: "/articles",
+});
 
 export default async function ArticlesPage() {
   const articles = publishedArticles(await readArticles());
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">From the desk</p>
+      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Guides", path: "/articles" }]} />
+      <p className="mt-4 text-xs font-semibold tracking-[0.16em] text-primary uppercase">From the desk</p>
       <h1 className="mt-2 text-4xl tracking-tight md:text-5xl">Guides</h1>
       <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
         Short pieces that point back at the official pages. A file marked draft never appears here.

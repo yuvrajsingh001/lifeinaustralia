@@ -1,4 +1,5 @@
 import { links } from "@/content/links";
+import { getTopicGuide, sentenceCount, topicGuides } from "@/content/topic-guides";
 import { topics } from "@/content/topics";
 import { assertNoPersonalReferralCodes } from "@/lib/referral-policy";
 import { FINANCE_TOPIC_SLUGS, LINK_CATEGORIES, TOPIC_SLUGS, type ResourceLink, type TopicSlug } from "@/lib/types";
@@ -50,6 +51,54 @@ export function validateLinkData(items: readonly ResourceLink[] = links): void {
     const visible = items.filter((link) => link.topic === slug && isLinkVisible(link));
     if (visible.length < 4) {
       throw new Error(`Topic ${slug} needs at least 4 visible links`);
+    }
+    const referrals = visible.filter((link) => link.referral);
+    if (referrals.length * 2 >= visible.length) {
+      throw new Error(`Topic ${slug} is mostly referral links`);
+    }
+  }
+
+  validateTopicGuides();
+}
+
+function shownGroups(slug: TopicSlug): Set<string> {
+  const visible = links.filter((link) => link.topic === slug && isLinkVisible(link));
+  if (slug === "arriving") {
+    const groups = new Set(
+      visible.filter((link) => link.checklistOrder == null).map((link) => link.group),
+    );
+    groups.add("checklist");
+    return groups;
+  }
+  return new Set(visible.map((link) => link.group));
+}
+
+export function validateTopicGuides(): void {
+  if (topicGuides.length !== TOPIC_SLUGS.length) {
+    throw new Error("Every topic needs one guide");
+  }
+  for (const slug of TOPIC_SLUGS) {
+    const guide = getTopicGuide(slug);
+    if (!guide) throw new Error(`Missing guide for ${slug}`);
+    const direct = sentenceCount(guide.directAnswer);
+    if (direct < 2 || direct > 3) {
+      throw new Error(`${slug} direct answer has ${direct} sentences; expected 2 or 3`);
+    }
+    const groups = shownGroups(slug);
+    if (guide.questions.length !== groups.size) {
+      throw new Error(`${slug} questions do not match its groups`);
+    }
+    for (const group of groups) {
+      const matches = guide.questions.filter((question) => question.group === group);
+      if (matches.length !== 1) throw new Error(`${slug} needs one question for ${group}`);
+      const question = matches[0];
+      if (!question.question.trim().endsWith("?")) {
+        throw new Error(`${slug} question for ${group} must be a question`);
+      }
+      const answers = sentenceCount(question.answer);
+      if (answers < 1 || answers > 2) {
+        throw new Error(`${slug} answer for ${group} has ${answers} sentences; expected 1 or 2`);
+      }
     }
   }
 }

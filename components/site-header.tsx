@@ -88,6 +88,9 @@ export function SiteHeader() {
         <Link href="/articles" className={`${linkClass} hidden md:inline-flex`}>
           Articles
         </Link>
+        <Link href="/about" className={`${linkClass} hidden md:inline-flex`}>
+          About
+        </Link>
         <Link href="/#search" className={`${linkClass} hidden md:inline-flex`}>
           Search
         </Link>
@@ -134,6 +137,21 @@ export function SiteHeader() {
               <p className="px-3 pt-4 pb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                 About this site
               </p>
+              <SheetClose asChild>
+                <Link href="/about" className="rounded-xl px-3 py-2.5 text-base hover:bg-accent">
+                  About
+                </Link>
+              </SheetClose>
+              <SheetClose asChild>
+                <Link href="/editorial-policy" className="rounded-xl px-3 py-2.5 text-base hover:bg-accent">
+                  Editorial policy
+                </Link>
+              </SheetClose>
+              <SheetClose asChild>
+                <Link href="/contact" className="rounded-xl px-3 py-2.5 text-base hover:bg-accent">
+                  Contact
+                </Link>
+              </SheetClose>
               <SheetClose asChild>
                 <Link href="/disclaimer" className="rounded-xl px-3 py-2.5 text-base hover:bg-accent">
                   Disclaimer

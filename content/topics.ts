@@ -20,7 +20,7 @@ export const topics: readonly Topic[] = [
     finance: false,
     intro: [
       "The first month is admin. Health cover, a digital identity, a bank account, and a tax file number unblock almost everything else. Do those before you compare phone plans.",
-      "The list below is that order. Each item leaves Quay and opens the official page.",
+      "The list below is that order. Each item leaves this site and opens the official page.",
     ],
   },
   {
@@ -53,7 +53,7 @@ export const topics: readonly Topic[] = [
     finance: false,
     intro: [
       "Pay, breaks, and pay slips come from the Fair Work system, including when your visa is temporary. An employer cannot cancel your visa.",
-      "Delivery and rideshare work is often contracting, not a job. The Tax Office treats ride-sourcing as a business, with an ABN and GST from the first fare. Read that page before you sign up to a platform. Quay does not publish personal signup codes.",
+      "Delivery and rideshare work is often contracting, not a job. The Tax Office treats ride-sourcing as a business, with an ABN and GST from the first fare. Read that page before you sign up to a platform. This site does not publish personal signup codes.",
     ],
   },
   {

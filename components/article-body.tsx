@@ -4,7 +4,7 @@ import type { AffiliateLink } from "@/lib/types";
 
 export function ArticleBody({ source, affiliates }: { source: string; affiliates: readonly AffiliateLink[] }) {
   return (
-    <div className="prose-quay">
+    <div className="prose-article">
       <MDXRemote
         source={source}
         components={{

@@ -1,4 +1,5 @@
 import { ArticleCard } from "@/components/article-card";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FirstWeek } from "@/components/first-week";
 import { HeroArt } from "@/components/hero-art";
 import { HomeExplorer } from "@/components/home-explorer";
@@ -19,7 +20,8 @@ export default async function HomePage() {
       <div className="mx-auto max-w-6xl px-4 pt-8 pb-16 md:pt-12">
         <section className="grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
+            <Breadcrumbs items={[{ name: "Home", path: "/" }]} />
+            <p className="mt-4 text-xs font-semibold tracking-[0.16em] text-primary uppercase">
               For international students and new migrants
             </p>
             <h1 className="mt-3 max-w-xl text-[2.7rem] leading-[1.02] font-medium tracking-tight md:text-6xl">

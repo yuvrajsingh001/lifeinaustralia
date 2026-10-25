@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export function externalRel(referral = false): string {
-  return referral ? "sponsored noopener noreferrer" : "noopener noreferrer";
+  return referral ? "sponsored nofollow noopener noreferrer" : "noopener noreferrer";
 }
 
 type ExternalLinkProps = {

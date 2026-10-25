@@ -20,7 +20,7 @@ export default function Icon() {
           fontStyle: "italic",
         }}
       >
-        Q
+        N
       </div>
     ),
     { ...size },

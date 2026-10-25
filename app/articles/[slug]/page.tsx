@@ -3,11 +3,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AffiliateList } from "@/components/affiliate-list";
 import { ArticleBody } from "@/components/article-body";
+import { ArticleByline } from "@/components/article-byline";
 import { ArticleCover } from "@/components/article-cover";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FinanceWarning } from "@/components/finance-warning";
+import { JsonLd } from "@/components/json-ld";
 import { topics } from "@/content/topics";
-import { publishedArticles, readArticles } from "@/lib/articles";
-import { formatAuDate, SITE_NAME } from "@/lib/site";
+import { articleLastModified, publishedArticles, readArticles } from "@/lib/articles";
+import { pageMetadata } from "@/lib/metadata";
+import { absoluteUrl, OWNER } from "@/lib/site";
+import { articleJsonLd } from "@/lib/structured-data";
+
+export const instant = false;
 
 export function generateStaticParams() {
   return publishedArticles().map((article) => ({ slug: article.slug }));
@@ -21,19 +28,15 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = publishedArticles(await readArticles()).find((item) => item.slug === slug);
   if (!article) return {};
-  return {
+  return pageMetadata({
     title: article.title,
     description: article.description,
-    alternates: { canonical: `/articles/${article.slug}` },
-      openGraph: {
-      title: `${article.title} · ${SITE_NAME}`,
-      description: article.description,
-      url: `/articles/${article.slug}`,
-      type: "article",
-      locale: "en_AU",
-      images: article.coverImage ? [{ url: article.coverImage, alt: article.coverAlt }] : undefined,
-    },
-  };
+    path: `/articles/${article.slug}`,
+    type: "article",
+    publishedTime: article.date,
+    modifiedTime: articleLastModified(article),
+    authors: [{ name: OWNER.name, url: absoluteUrl("/about") }],
+  });
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -44,25 +47,27 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-10">
-      <p className="text-sm text-muted-foreground">
-        <Link href="/articles" className="hover:text-primary">
-          Articles
-        </Link>
-        {topic ? (
-          <>
-            <span aria-hidden="true"> / </span>
-            <Link href={`/topics/${topic.slug}`} className="hover:text-primary">
-              {topic.navTitle}
-            </Link>
-          </>
-        ) : null}
-      </p>
-      <p className="mt-4 text-xs font-semibold tracking-wide text-primary uppercase">
-        {formatAuDate(article.date)}
-        {article.tags.includes("sample") ? " · Sample" : ""}
-      </p>
+      <Breadcrumbs
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Guides", path: "/articles" },
+          { name: article.title, path: `/articles/${article.slug}` },
+        ]}
+      />
+      {article.tags.includes("sample") ? (
+        <p className="mt-4 text-xs font-semibold tracking-wide text-primary uppercase">Sample</p>
+      ) : null}
       <h1 className="mt-2 text-4xl leading-tight tracking-tight md:text-5xl">{article.title}</h1>
+      <ArticleByline article={article} />
       <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{article.description}</p>
+      {topic ? (
+        <p className="mt-3 text-sm text-muted-foreground">
+          Filed under{" "}
+          <Link href={`/topics/${topic.slug}`} className="font-medium text-primary underline-offset-4 hover:underline">
+            {topic.navTitle}
+          </Link>
+        </p>
+      ) : null}
       {article.coverImage && article.coverAlt ? (
         <ArticleCover
           image={article.coverImage}
@@ -86,6 +91,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <ArticleBody source={article.body} affiliates={article.affiliateLinks} />
       </div>
       <AffiliateList links={article.affiliateLinks} />
+      <JsonLd data={articleJsonLd(article)} />
     </article>
   );
 }

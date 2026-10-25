@@ -88,9 +88,10 @@ describe("articles", () => {
     expect(sample?.slug).toBe("first-fortnight-brisbane");
     expect(sample?.coverImage).toBe("/images/articles/first-fortnight.svg");
     expect(sample?.coverAlt).toBe(
-      "A timber quay and a small ferry on a river, with a dashed path along the bank.",
+      "A timber pier and a small ferry on a river, with a dashed path along the bank.",
     );
-    expect(sample?.coverCredit).toBe("Original illustration for Quay");
+    expect(sample?.coverCredit).toBe("Original illustration for NewToAus");
+    expect(sample?.updated).toBeUndefined();
     expect(all.find((article) => article.slug === "draft-pipeline-fixture")?.coverImage).toBeUndefined();
     expect(sample?.affiliateLinks.map((link) => link.category).sort()).toEqual(["financial", "product"]);
     const visible = sample?.affiliateLinks.filter((link) => isAffiliateVisible(link)) ?? [];
@@ -133,6 +134,13 @@ describe("article covers", () => {
       "Body copy.",
     );
     expect(remote.coverCredit).toBe("Photo by A. Photographer on Unsplash");
+  });
+
+  it("keeps updated optional and rejects a blank or earlier date", () => {
+    expect(parseArticle("updated-omit", base, "Body copy.").updated).toBeUndefined();
+    expect(parseArticle("updated-later", { ...base, updated: "2026-10-25" }, "Body copy.").updated).toBe("2026-10-25");
+    expect(() => parseArticle("updated-blank", { ...base, updated: " " }, "Body copy.")).toThrow(/updated/);
+    expect(() => parseArticle("updated-early", { ...base, updated: "2026-01-01" }, "Body copy.")).toThrow(/earlier/);
   });
 
   it("requires alt text with a cover and rejects other hosts", () => {

@@ -1,6 +1,6 @@
 export function HeroArt() {
   return (
-    <svg viewBox="0 0 640 520" role="img" aria-label="A ferry at a timber quay, with a path of seven stops along the bank." className="h-auto w-full">
+    <svg viewBox="0 0 640 520" role="img" aria-label="A ferry at a timber pier, with a path of seven stops along the bank." className="h-auto w-full">
       <rect width="640" height="520" rx="36" fill="oklch(0.9 0.03 200)" />
       <path d="M0 300c80-40 140-20 220-50s150-40 220-10 140 20 200 0v280H0Z" fill="oklch(0.78 0.05 210)" />
       <path d="M0 340c90-30 160 10 250-20s170-30 250 10 90 20 140-10v200H0Z" fill="oklch(0.62 0.07 215)" />

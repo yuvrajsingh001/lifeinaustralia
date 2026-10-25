@@ -62,6 +62,14 @@ export function parseCoverFields(
   return credit ? { coverImage: image, coverAlt: alt, coverCredit: credit } : { coverImage: image, coverAlt: alt };
 }
 
+function readUpdated(value: unknown, slug: string, date: string): string | undefined {
+  if (value === undefined || value === null) return undefined;
+  const updated = value instanceof Date ? value.toISOString().slice(0, 10) : asString(value, "updated", slug);
+  if (!DATE.test(updated)) throw new Error(`${slug}: updated must be YYYY-MM-DD`);
+  if (updated < date) throw new Error(`${slug}: updated cannot be earlier than date`);
+  return updated;
+}
+
 function parseAffiliates(value: unknown, slug: string): AffiliateLink[] {
   if (!Array.isArray(value)) {
     throw new Error(`${slug}: affiliateLinks must be a list`);
@@ -102,11 +110,13 @@ export function parseArticle(slug: string, data: Record<string, unknown>, body: 
   }
   const date = asString(data.date, "date", slug);
   if (!DATE.test(date)) throw new Error(`${slug}: date must be YYYY-MM-DD`);
+  const updated = readUpdated(data.updated, slug, date);
   const article: Article = {
     slug,
     title: asString(data.title, "title", slug),
     description: asString(data.description, "description", slug),
     date,
+    ...(updated ? { updated } : {}),
     topic: topic as Article["topic"],
     tags: data.tags.map((tag) => tag.trim()),
     affiliateLinks: parseAffiliates(data.affiliateLinks, slug),
@@ -127,10 +137,8 @@ export function readArticlesSync(): Article[] {
     const raw = fs.readFileSync(path.join(ARTICLES_DIR, file), "utf8");
     const parsed = matter(raw);
     const data = parsed.data as Record<string, unknown>;
-    if (data.date instanceof Date) {
-      const iso = data.date.toISOString().slice(0, 10);
-      data.date = iso;
-    }
+    if (data.date instanceof Date) data.date = data.date.toISOString().slice(0, 10);
+    if (data.updated instanceof Date) data.updated = data.updated.toISOString().slice(0, 10);
     return parseArticle(slug, data, parsed.content);
   });
   return articles.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug.localeCompare(b.slug)));
@@ -139,6 +147,10 @@ export function readArticlesSync(): Article[] {
 export async function readArticles(): Promise<Article[]> {
   "use cache";
   return readArticlesSync();
+}
+
+export function articleLastModified(article: Pick<Article, "date" | "updated">): string {
+  return article.updated ?? article.date;
 }
 
 export function publishedArticles(articles: readonly Article[] = readArticlesSync()): Article[] {

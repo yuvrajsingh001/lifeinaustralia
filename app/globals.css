@@ -169,45 +169,45 @@
     radial-gradient(560px 260px at 0% 100%, oklch(0.25 0.02 85 / 0.45), transparent 50%);
 }
 
-.prose-quay {
+.prose-article {
   font-size: 1.0625rem;
   line-height: 1.7;
 }
 
-.prose-quay h2 {
+.prose-article h2 {
   margin-top: 2.1rem;
   margin-bottom: 0.55rem;
   font-size: 1.7rem;
   letter-spacing: -0.02em;
 }
 
-.prose-quay p {
+.prose-article p {
   margin: 0.9rem 0;
 }
 
-.prose-quay ul,
-.prose-quay ol {
+.prose-article ul,
+.prose-article ol {
   margin: 0.8rem 0 0.8rem 1.2rem;
 }
 
-.prose-quay ul {
+.prose-article ul {
   list-style: disc;
 }
 
-.prose-quay ol {
+.prose-article ol {
   list-style: decimal;
 }
 
-.prose-quay li {
+.prose-article li {
   margin: 0.35rem 0;
 }
 
-.prose-quay strong {
+.prose-article strong {
   font-weight: 650;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes quay-rise {
+  @keyframes rise-in {
     from {
       opacity: 0;
       transform: translateY(8px);
@@ -218,7 +218,7 @@
     }
   }
 
-  .quay-rise {
-    animation: quay-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  .rise-in {
+    animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }

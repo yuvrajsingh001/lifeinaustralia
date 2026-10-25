@@ -35,6 +35,21 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/about" className="hover:text-[oklch(0.86_0.06_168)]">
+                About
+              </Link>
+            </li>
+            <li>
+              <Link href="/editorial-policy" className="hover:text-[oklch(0.86_0.06_168)]">
+                Editorial policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact" className="hover:text-[oklch(0.86_0.06_168)]">
+                Contact
+              </Link>
+            </li>
+            <li>
               <Link href="/disclaimer" className="hover:text-[oklch(0.86_0.06_168)]">
                 Disclaimer
               </Link>
