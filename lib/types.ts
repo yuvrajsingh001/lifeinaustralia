@@ -60,5 +60,11 @@ export type Article = {
   tags: string[];
   affiliateLinks: AffiliateLink[];
   draft: boolean;
+  /** Public path `/images/articles/...` or `https://images.unsplash.com/...`. */
+  coverImage?: string;
+  /** Required when `coverImage` is set. */
+  coverAlt?: string;
+  /** Optional attribution, only when `coverImage` is set. */
+  coverCredit?: string;
   body: string;
 };

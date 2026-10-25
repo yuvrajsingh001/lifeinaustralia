@@ -22,6 +22,9 @@ export const SHOW_FINANCIAL_AFFILIATES = false;
 export const AMAZON_ASSOCIATE_DISCLOSURE =
   "As an Amazon Associate I earn from qualifying purchases";
 
+/** Day the official-link index was last reviewed. Shown on cards and the homepage. */
+export const LAST_CHECKED = "2026-10-24";
+
 export const FINANCE_WARNING_TITLE = "General advice warning";
 
 export const FINANCE_WARNING_BODY =
@@ -53,6 +56,14 @@ export function formatAuDate(iso: string): string {
     "November",
     "December",
   ];
+  const monthName = months[Number(month) - 1];
+  if (!year || !monthName || !day) return iso;
+  return `${Number(day)} ${monthName} ${year}`;
+}
+
+export function formatAuDateShort(iso: string): string {
+  const [year, month, day] = iso.split("-");
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const monthName = months[Number(month) - 1];
   if (!year || !monthName || !day) return iso;
   return `${Number(day)} ${monthName} ${year}`;

@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import { FinanceWarning } from "@/components/finance-warning";
 import { LinkCard } from "@/components/link-card";
 import { topicIcons } from "@/components/topic-icon";
+import { topicTones } from "@/components/topic-tone";
 import { topics } from "@/content/topics";
 import { getChecklist, getLinksByTopic, getTopic, groupLinks } from "@/lib/links";
-import { SITE_NAME } from "@/lib/site";
+import { formatAuDateShort, LAST_CHECKED, SITE_NAME } from "@/lib/site";
 
 export function generateStaticParams() {
   return topics.map((topic) => ({ slug: topic.slug }));
@@ -47,9 +48,10 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
   const groups = groupLinks(ownLinks);
   const checklist = topic.slug === "arriving" ? getChecklist() : [];
   const Icon = topicIcons[topic.slug];
+  const tone = topicTones[topic.slug];
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-10">
+    <article className="mx-auto max-w-5xl px-4 py-8 md:py-10">
       <p className="text-sm text-muted-foreground">
         <Link href="/" className="hover:text-primary">
           Index
@@ -57,20 +59,22 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
         <span aria-hidden="true"> / </span>
         <span>{topic.navTitle}</span>
       </p>
-      <div className="mt-4 flex items-center gap-3">
-        <span className="flex size-11 items-center justify-center rounded-xl bg-accent text-primary">
-          <Icon aria-hidden="true" className="size-5" />
-        </span>
-        <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
-          {ownLinks.length + checklist.length} official and curated links
-        </p>
-      </div>
-      <h1 className="mt-4 text-4xl leading-tight tracking-tight md:text-5xl">{topic.title}</h1>
-      <div className="mt-5 max-w-2xl space-y-4 text-base leading-relaxed text-foreground/90">
-        {topic.intro.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-      </div>
+      <header className={`mt-4 rounded-3xl p-6 md:p-8 ${tone.tile}`}>
+        <div className="flex items-center gap-3">
+          <span className={`flex size-12 items-center justify-center rounded-2xl ${tone.icon}`}>
+            <Icon aria-hidden="true" className="size-6" />
+          </span>
+          <p className="text-xs font-semibold tracking-[0.14em] uppercase opacity-80">
+            {ownLinks.length + checklist.length} links · Checked {formatAuDateShort(LAST_CHECKED)}
+          </p>
+        </div>
+        <h1 className="mt-4 max-w-3xl text-4xl leading-tight tracking-tight md:text-5xl">{topic.title}</h1>
+        <div className="mt-4 max-w-2xl space-y-3 text-base leading-relaxed opacity-90">
+          {topic.intro.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </header>
 
       {topic.finance ? (
         <div className="mt-8">

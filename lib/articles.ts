@@ -7,12 +7,59 @@ import { AFFILIATE_CATEGORIES, TOPIC_SLUGS, type AffiliateLink, type Article } f
 const ARTICLES_DIR = path.join(process.cwd(), "content/articles");
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const COVER_FILE = /^\/images\/articles\/[a-z0-9][a-z0-9._-]*\.(?:svg|png|jpe?g|webp)$/;
+const COVER_HOST = "images.unsplash.com";
 
 function asString(value: unknown, label: string, slug: string): string {
   if (typeof value !== "string" || !value.trim()) {
     throw new Error(`${slug}: ${label} must be a non-empty string`);
   }
   return value.trim();
+}
+
+function readOptional(value: unknown, label: string, slug: string): string | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (typeof value !== "string" || !value.trim()) {
+    throw new Error(`${slug}: ${label} must be a non-empty string`);
+  }
+  return value.trim();
+}
+
+function isAllowedCover(value: string): boolean {
+  if (COVER_FILE.test(value)) return true;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && url.hostname === COVER_HOST && url.pathname.length > 1;
+  } catch {
+    return false;
+  }
+}
+
+export function parseCoverFields(
+  slug: string,
+  data: Record<string, unknown>,
+): Pick<Article, "coverImage" | "coverAlt" | "coverCredit"> {
+  const image = readOptional(data.coverImage, "coverImage", slug);
+  const alt = readOptional(data.coverAlt, "coverAlt", slug);
+  const credit = readOptional(data.coverCredit, "coverCredit", slug);
+  if (!image) {
+    if (alt) throw new Error(`${slug}: coverAlt requires coverImage`);
+    if (credit) throw new Error(`${slug}: coverCredit requires coverImage`);
+    return {};
+  }
+  if (!isAllowedCover(image)) {
+    throw new Error(
+      `${slug}: coverImage must be a path /images/articles/<file> (file lives in public/images/articles/) or an https URL on ${COVER_HOST}`,
+    );
+  }
+  if (image.startsWith("/")) {
+    const file = path.join(process.cwd(), "public", image);
+    if (!fs.existsSync(file) || !fs.statSync(file).isFile()) {
+      throw new Error(`${slug}: cover image not found at public${image}`);
+    }
+  }
+  if (!alt) throw new Error(`${slug}: coverAlt is required when coverImage is set`);
+  return credit ? { coverImage: image, coverAlt: alt, coverCredit: credit } : { coverImage: image, coverAlt: alt };
 }
 
 function parseAffiliates(value: unknown, slug: string): AffiliateLink[] {
@@ -64,6 +111,7 @@ export function parseArticle(slug: string, data: Record<string, unknown>, body: 
     tags: data.tags.map((tag) => tag.trim()),
     affiliateLinks: parseAffiliates(data.affiliateLinks, slug),
     draft: data.draft,
+    ...parseCoverFields(slug, data),
     body: body.trim(),
   };
   if (!article.body) throw new Error(`${slug}: body is empty`);

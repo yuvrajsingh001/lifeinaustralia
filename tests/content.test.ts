@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { links } from "@/content/links";
 import { topics } from "@/content/topics";
-import { publishedArticles, readArticlesSync } from "@/lib/articles";
+import { parseArticle, publishedArticles, readArticlesSync } from "@/lib/articles";
 import { getVisibleLinks, isHiddenFinancialHref, validateLinkData } from "@/lib/links";
 import { findPersonalReferralCode } from "@/lib/referral-policy";
 import { AMAZON_ASSOCIATE_DISCLOSURE, SHOW_FINANCIAL_AFFILIATES } from "@/lib/site";
@@ -86,9 +86,76 @@ describe("articles", () => {
     expect(published.some((article) => article.draft)).toBe(false);
     const sample = published.find((article) => article.tags.includes("sample"));
     expect(sample?.slug).toBe("first-fortnight-brisbane");
+    expect(sample?.coverImage).toBe("/images/articles/first-fortnight.svg");
+    expect(sample?.coverAlt).toBe(
+      "A timber quay and a small ferry on a river, with a dashed path along the bank.",
+    );
+    expect(sample?.coverCredit).toBe("Original illustration for Quay");
+    expect(all.find((article) => article.slug === "draft-pipeline-fixture")?.coverImage).toBeUndefined();
     expect(sample?.affiliateLinks.map((link) => link.category).sort()).toEqual(["financial", "product"]);
     const visible = sample?.affiliateLinks.filter((link) => isAffiliateVisible(link)) ?? [];
     expect(visible.map((link) => link.label)).toEqual(["Amazon Australia"]);
+  });
+});
+
+describe("article covers", () => {
+  const base = {
+    title: "A note",
+    description: "One sentence.",
+    date: "2026-10-24",
+    topic: "jobs",
+    tags: ["note"],
+    affiliateLinks: [],
+    draft: true,
+  };
+
+  it("accepts a local cover and an Unsplash cover", () => {
+    const local = parseArticle(
+      "cover-local",
+      {
+        ...base,
+        coverImage: "/images/articles/first-fortnight.svg",
+        coverAlt: "A river map",
+      },
+      "Body copy.",
+    );
+    expect(local.coverImage).toBe("/images/articles/first-fortnight.svg");
+    expect(local.coverCredit).toBeUndefined();
+
+    const remote = parseArticle(
+      "cover-remote",
+      {
+        ...base,
+        coverImage: "https://images.unsplash.com/photo-1500000000000",
+        coverAlt: "A harbour at dusk",
+        coverCredit: "Photo by A. Photographer on Unsplash",
+      },
+      "Body copy.",
+    );
+    expect(remote.coverCredit).toBe("Photo by A. Photographer on Unsplash");
+  });
+
+  it("requires alt text with a cover and rejects other hosts", () => {
+    expect(() =>
+      parseArticle("cover-no-alt", { ...base, coverImage: "/images/articles/first-fortnight.svg" }, "Body copy."),
+    ).toThrow(/coverAlt is required/);
+    expect(() => parseArticle("cover-credit-only", { ...base, coverCredit: "Someone" }, "Body copy.")).toThrow(
+      /coverCredit requires coverImage/,
+    );
+    expect(() =>
+      parseArticle(
+        "cover-bad-host",
+        { ...base, coverImage: "https://example.com/photo.jpg", coverAlt: "A photo" },
+        "Body copy.",
+      ),
+    ).toThrow(/images\.unsplash\.com/);
+    expect(() =>
+      parseArticle(
+        "cover-missing",
+        { ...base, coverImage: "/images/articles/missing-file.svg", coverAlt: "Missing" },
+        "Body copy.",
+      ),
+    ).toThrow(/not found/);
   });
 });
 

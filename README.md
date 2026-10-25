@@ -86,6 +86,9 @@ affiliateLinks:
   - label: Amazon Australia
     url: https://www.amazon.com.au/
     category: product
+coverImage: /images/articles/first-fortnight.svg
+coverAlt: "A timber quay and a small ferry on a river, with a dashed path along the bank."
+coverCredit: "Original illustration for Quay"
 draft: false
 ---
 ```
@@ -99,6 +102,11 @@ draft: false
 | `tags` | yes | List of strings. Include `sample` only for format examples |
 | `affiliateLinks` | yes | List, possibly empty. Each item has `label`, `url`, and `category` of `product`, `telco`, or `financial` |
 | `draft` | yes | `true` or `false`. Drafts are excluded from the site, the sitemap, and the build’s static paths |
+| `coverImage` | no | A public path `/images/articles/<file>` whose file is in `public/images/articles/`, or an `https` URL on `images.unsplash.com` |
+| `coverAlt` | with a cover | Required non-empty string when `coverImage` is set. Omit it otherwise |
+| `coverCredit` | no | Attribution string. Allowed only when `coverImage` is set, and shown under the image |
+
+Cover files use lowercase names: `svg`, `png`, `jpg`, `jpeg`, or `webp`. `/images/articles/../secret.svg` is rejected.
 
 Write the body in Markdown. Links become `ExternalLink`. A financial affiliate in `affiliateLinks` is omitted from the page while the flag above is off.
 
@@ -113,4 +121,4 @@ npm test
 npm run lint
 ```
 
-They cover the link component’s `rel`, the link index, hidden financial affiliates, the referral-code ban, draft articles, the Amazon sentence, and raw `<a>` tags.
+They cover the link component’s `rel`, the link index, hidden financial affiliates, the referral-code ban, draft articles, cover images, the Amazon sentence, and raw `<a>` tags.

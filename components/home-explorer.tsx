@@ -4,6 +4,7 @@ import { Search } from "lucide-react";
 import { useMemo, useSyncExternalStore } from "react";
 import { FinanceWarning } from "@/components/finance-warning";
 import { LinkCard } from "@/components/link-card";
+import { topicIcons } from "@/components/topic-icon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { ResourceLink, Topic } from "@/lib/types";
@@ -68,7 +69,7 @@ export function HomeExplorer({ topics, links }: { topics: readonly Topic[]; link
           value={query}
           placeholder="Try TFN, OSHC, points test, bond"
           autoComplete="off"
-          className="h-12 rounded-xl border-foreground/20 bg-card pl-10 text-base md:text-base"
+          className="h-14 rounded-2xl border-foreground/15 bg-card pl-11 text-base shadow-sm md:text-base"
           onChange={(event) => {
             writeFilter(event.target.value, topic);
           }}
@@ -87,20 +88,24 @@ export function HomeExplorer({ topics, links }: { topics: readonly Topic[]; link
         >
           All topics
         </Button>
-        {topics.map((item) => (
-          <Button
-            key={item.slug}
-            type="button"
-            variant={topic === item.slug ? "default" : "outline"}
-            className="h-10 shrink-0 rounded-full px-3.5"
-            aria-pressed={topic === item.slug}
-            onClick={() => {
-              writeFilter(query, topic === item.slug ? "all" : item.slug);
-            }}
-          >
-            {item.navTitle}
-          </Button>
-        ))}
+        {topics.map((item) => {
+          const Icon = topicIcons[item.slug];
+          return (
+            <Button
+              key={item.slug}
+              type="button"
+              variant={topic === item.slug ? "default" : "outline"}
+              className="h-10 shrink-0 rounded-full px-3.5"
+              aria-pressed={topic === item.slug}
+              onClick={() => {
+                writeFilter(query, topic === item.slug ? "all" : item.slug);
+              }}
+            >
+              <Icon aria-hidden="true" className="size-3.5" />
+              {item.navTitle}
+            </Button>
+          );
+        })}
       </div>
 
       <p className="sr-only" aria-live="polite">
