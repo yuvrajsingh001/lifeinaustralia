@@ -90,7 +90,7 @@ describe("articles", () => {
     expect(sample?.coverAlt).toBe(
       "A timber pier and a small ferry on a river, with a dashed path along the bank.",
     );
-    expect(sample?.coverCredit).toBe("Original illustration for NewToAus");
+    expect(sample?.coverCredit).toBe("Original illustration for Life in Australia");
     expect(sample?.updated).toBeUndefined();
     expect(all.find((article) => article.slug === "draft-pipeline-fixture")?.coverImage).toBeUndefined();
     expect(sample?.affiliateLinks.map((link) => link.category).sort()).toEqual(["financial", "product"]);

@@ -59,16 +59,17 @@ export function PrivacyBody() {
   return (
     <div className="space-y-4 text-base leading-relaxed">
       <p>
-        This version of {SITE_NAME} has no accounts, no newsletter, and no contact form. It does not set analytics
-        cookies, and it does not ask for your name, visa, or tax file number.
+        This version of {SITE_NAME} has no accounts or contact form. Newsletter previews can be read without giving
+        us your email. The site does not set analytics cookies or ask for your visa or tax file number.
       </p>
       <p>
         The site is hosted on Vercel. Like most hosts, Vercel receives technical request data, such as an IP address,
         so the page can be delivered. That processing is covered by Vercel’s own terms.
       </p>
       <p>
-        If a later version adds analytics or a mailing list, this page will say so before those tools are switched on.
-        Referral links are ordinary web links. They do not give {SITE_NAME} your account at the other site.
+        When newsletter subscriptions are available, the subscribe link opens a separate provider’s signup page.
+        Details you enter there are handled by that provider under its own privacy notice. No email is collected by
+        the preview page. Referral links do not give {SITE_NAME} your account at the other site.
       </p>
     </div>
   );

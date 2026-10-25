@@ -1,19 +1,21 @@
+import { BRAND } from "@/lib/brand";
+
 /** Public name. Pages, metadata, and JSON-LD read it from here. */
-export const SITE_NAME = "NewToAus";
+export const SITE_NAME = BRAND.name;
 
 /** Intended public origin. Override with NEXT_PUBLIC_SITE_URL if the host changes. */
 export const CANONICAL_SITE_URL = "https://newtoaus.com.au";
 
 export const SITE_DESCRIPTION =
-  "An index of official Australian pages for international students and new migrants. Visas, tax, rent, health, and work — no calculators and no advice.";
+  "Practical guides, official resources and useful finds for studying, working and living in Australia. For international students and new arrivals.";
 
 export const OWNER = {
   name: "Yuvraj",
   location: "Brisbane",
   /** Short public byline. Edit these sentences in place. */
   bio: [
-    "Yuvraj keeps NewToAus from Brisbane. He lives here as an international migrant, and the notes on this site start from that experience plus the official pages linked throughout.",
-    "This byline is deliberately short. Replace it with your own wording when you want to. Do not add claims about licences, visa outcomes, or personal advice.",
+    "I’m Yuvraj, an international migrant living in Brisbane. Life in Australia brings together practical information and official resources for people building a life here.",
+    "My aim is to make the everyday questions easier to navigate, and to share useful discoveries along the way. Free guides, clearly labelled commercial links and a personal monthly letter are the foundation of this project.",
   ],
 } as const;
 
@@ -33,7 +35,7 @@ export const LAST_CHECKED = "2026-10-24";
 export const FINANCE_WARNING_TITLE = "General advice warning";
 
 export const FINANCE_WARNING_BODY =
-  "This is general information. It does not take into account your objectives, financial situation, or needs. NewToAus is not licensed to advise on financial products, tax, or super. Bank accounts, money transfers, and super funds are commercial products. Before you act, read the official page and consider a registered tax agent or a licensed financial adviser.";
+  "This is general information. It does not take into account your objectives, financial situation, or needs. Life in Australia is not licensed to advise on financial products, tax, or super. Bank accounts, money transfers, and super funds are commercial products. Before you act, read the official page and consider a registered tax agent or a licensed financial adviser.";
 
 export function getSiteUrl(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();

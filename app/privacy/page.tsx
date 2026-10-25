@@ -4,7 +4,7 @@ import { PrivacyBody } from "@/components/legal-copy";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE_NAME } from "@/lib/site";
 
-const description = `What ${SITE_NAME} collects in this version of the site. Placeholder until analytics or accounts exist.`;
+const description = `How ${SITE_NAME} handles site visits, newsletter previews and links to external services.`;
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy",

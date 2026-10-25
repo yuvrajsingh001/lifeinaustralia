@@ -14,12 +14,12 @@ export function ogImage(title: string, kicker: string) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#f3efe4",
-          color: "#1c2824",
+          background: "#2144D8",
+          color: "#FFFFFF",
           padding: "72px",
         }}
       >
-        <div style={{ display: "flex", fontSize: 28, letterSpacing: 2, color: "#0c6a52" }}>{kicker}</div>
+        <div style={{ display: "flex", fontSize: 28, letterSpacing: 2, color: "#FFE44D" }}>{kicker}</div>
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 1000 }}>
           <div style={{ fontSize: 64, fontFamily: "Georgia", lineHeight: 1.05 }}>{title}</div>
           <div style={{ marginTop: 28, fontSize: 36, fontStyle: "italic", fontFamily: "Georgia" }}>{SITE_NAME}</div>

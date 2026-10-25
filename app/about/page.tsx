@@ -16,7 +16,7 @@ export default function AboutPage() {
   return (
     <article className="mx-auto max-w-2xl px-4 py-10">
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "About", path: "/about" }]} />
-      <h1 className="mt-4 text-4xl tracking-tight md:text-5xl">About {OWNER.name}</h1>
+      <h1 className="mt-4 font-heading text-4xl tracking-tight md:text-5xl">Hi, I’m {OWNER.name}.</h1>
       <div className="mt-6 space-y-4 text-base leading-relaxed">
         {OWNER.bio.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
@@ -29,6 +29,11 @@ export default function AboutPage() {
             editorial policy
           </Link>
           .
+        </p>
+        <p>
+          <Link href="/newsletter" className="text-primary underline underline-offset-4">Read The Life Letter</Link>
+          {" "}for a preview of the monthly newsletter, or explore the{" "}
+          <Link href="/useful-finds" className="text-primary underline underline-offset-4">useful finds</Link>.
         </p>
       </div>
     </article>

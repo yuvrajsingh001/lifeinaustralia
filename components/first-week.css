@@ -1,0 +1,16 @@
+.arrival-checklist { scroll-margin-top: 110px; }
+.arrival-label { color: #88432d; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; font-weight: 650; }
+.arrival-checklist h2 { font-family: var(--font-newsreader), Georgia, serif; font-size: 39px; letter-spacing: -.035em; line-height: 1.02; margin-top: 17px; font-weight: 450; }
+.arrival-checklist h2 em { font-weight: 400; }
+.arrival-description { font-size: 12px; line-height: 1.6; margin-top: 14px; color: #575a50; max-width: 240px; }
+.arrival-steps { margin-top: 22px; border-top: 1px solid #c9c3b3; }
+.arrival-steps li { border-bottom: 1px solid #c9c3b3; }
+.arrival-step { display: grid; grid-template-columns: 20px 1fr 14px; gap: 10px; align-items: start; padding: 16px 0; }
+.arrival-number { font-size: 10px; color: #88432d; padding-top: 3px; font-variant-numeric: tabular-nums; }
+.arrival-title { display: block; font-size: 14px; line-height: 1.35; font-weight: 550; }
+.arrival-source { display: block; font-size: 10px; letter-spacing: .05em; margin-top: 6px; color: #575a50; }
+.arrival-step > svg { margin-top: 3px; }
+.arrival-step:hover .arrival-title { text-decoration: underline; text-underline-offset: 3px; }
+.dark .arrival-label, .dark .arrival-number { color: #edb29a; }
+.dark .arrival-description, .dark .arrival-source { color: #b9b9a9; }
+.dark .arrival-steps, .dark .arrival-steps li { border-color: #505246; }

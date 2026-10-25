@@ -16,18 +16,18 @@ export function TopicGrid({ topics, links }: { topics: readonly Topic[]; links: 
             <li key={item.slug} className="rise-in" style={{ animationDelay: `${index * 40}ms` }}>
               <Link
                 href={`/topics/${item.slug}`}
-                className={`flex h-full flex-col rounded-3xl p-5 transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0 ${tone.tile}`}
+                className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/50 hover:bg-accent/30 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 <span className="flex items-center justify-between">
                   <span className={`flex size-12 items-center justify-center rounded-2xl ${tone.icon}`}>
                     <Icon aria-hidden="true" className="size-6" />
                   </span>
-                  <span className="font-heading text-lg tabular-nums opacity-70">{String(index + 1).padStart(2, "0")}</span>
+                  <ArrowRight aria-hidden="true" className="size-5 text-primary transition-transform motion-safe:group-hover:translate-x-1" />
                 </span>
-                <span className="mt-5 font-heading text-3xl leading-[1.1] tracking-tight">{item.title}</span>
-                <span className="mt-2 text-sm leading-relaxed opacity-80">{item.description}</span>
+                <span className="mt-5 text-xl font-semibold leading-tight tracking-tight">{item.title}</span>
+                <span className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{item.description}</span>
                 <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold">
-                  {count} links
+                  Explore {count} resources
                   <ArrowRight aria-hidden="true" className="size-4" />
                 </span>
               </Link>

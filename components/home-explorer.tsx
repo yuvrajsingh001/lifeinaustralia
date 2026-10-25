@@ -1,6 +1,6 @@
 "use client";
 
-import { Search } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 import { useMemo, useSyncExternalStore } from "react";
 import { FinanceWarning } from "@/components/finance-warning";
 import { LinkCard } from "@/components/link-card";
@@ -34,6 +34,28 @@ function writeFilter(nextQuery: string, nextTopic: string) {
   else url.searchParams.delete("topic");
   window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
   for (const listener of listeners) listener();
+}
+
+export function HomeSearchShortcuts() {
+  const shortcuts = [
+    { title: "Apply for a tax file number", query: "TFN" },
+    { title: "Understand your work rights", query: "work" },
+    { title: "Find renting information", query: "bond" },
+  ];
+
+  return (
+    <>
+      <span>Often looked up</span>
+      {shortcuts.map((item) => (
+        <button key={item.query} type="button" onClick={() => {
+          writeFilter(item.query, "all");
+          document.getElementById("site-search")?.focus({ preventScroll: true });
+        }}>
+          {item.title} <ArrowUpRight size={12} aria-hidden="true" />
+        </button>
+      ))}
+    </>
+  );
 }
 
 export function HomeExplorer({ topics, links }: { topics: readonly Topic[]; links: readonly ResourceLink[] }) {

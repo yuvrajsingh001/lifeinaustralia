@@ -2,6 +2,9 @@
 export const STATIC_PATHS = [
   "/",
   "/articles",
+  "/resources",
+  "/newsletter",
+  "/useful-finds",
   "/about",
   "/editorial-policy",
   "/contact",
