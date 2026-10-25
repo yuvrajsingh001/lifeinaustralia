@@ -1,0 +1,13 @@
+/** Indexable paths that are not topics or articles. Home is "/". */
+export const STATIC_PATHS = [
+  "/",
+  "/articles",
+  "/about",
+  "/editorial-policy",
+  "/contact",
+  "/disclaimer",
+  "/disclosure",
+  "/privacy",
+] as const;
+
+export type StaticPath = (typeof STATIC_PATHS)[number];
