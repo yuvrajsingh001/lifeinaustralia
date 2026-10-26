@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { brisbaneDate } from "@/lib/brisbane-date";
 import { assertNoPersonalReferralCodes } from "@/lib/referral-policy";
 import { AFFILIATE_CATEGORIES, TOPIC_SLUGS, type AffiliateLink, type Article } from "@/lib/types";
 
@@ -70,6 +71,18 @@ function readUpdated(value: unknown, slug: string, date: string): string | undef
   return updated;
 }
 
+function readPublishAt(value: unknown, slug: string): string | undefined {
+  if (value === undefined || value === null) return undefined;
+  const publishAt = value instanceof Date ? value.toISOString().slice(0, 10) : asString(value, "publishAt", slug);
+  if (!DATE.test(publishAt)) throw new Error(`${slug}: publishAt must be YYYY-MM-DD`);
+  const [year, month, day] = publishAt.split("-").map(Number);
+  const utc = new Date(Date.UTC(year, month - 1, day));
+  if (utc.getUTCFullYear() !== year || utc.getUTCMonth() !== month - 1 || utc.getUTCDate() !== day) {
+    throw new Error(`${slug}: publishAt must be a real calendar date`);
+  }
+  return publishAt;
+}
+
 function parseAffiliates(value: unknown, slug: string): AffiliateLink[] {
   if (!Array.isArray(value)) {
     throw new Error(`${slug}: affiliateLinks must be a list`);
@@ -111,12 +124,14 @@ export function parseArticle(slug: string, data: Record<string, unknown>, body: 
   const date = asString(data.date, "date", slug);
   if (!DATE.test(date)) throw new Error(`${slug}: date must be YYYY-MM-DD`);
   const updated = readUpdated(data.updated, slug, date);
+  const publishAt = readPublishAt(data.publishAt, slug);
   const article: Article = {
     slug,
     title: asString(data.title, "title", slug),
     description: asString(data.description, "description", slug),
     date,
     ...(updated ? { updated } : {}),
+    ...(publishAt ? { publishAt } : {}),
     topic: topic as Article["topic"],
     tags: data.tags.map((tag) => tag.trim()),
     affiliateLinks: parseAffiliates(data.affiliateLinks, slug),
@@ -129,18 +144,22 @@ export function parseArticle(slug: string, data: Record<string, unknown>, body: 
   return article;
 }
 
+export function parseArticleSource(slug: string, raw: string): Article {
+  const parsed = matter(raw);
+  const data = { ...(parsed.data as Record<string, unknown>) };
+  for (const key of ["date", "updated", "publishAt"] as const) {
+    const value = data[key];
+    if (value instanceof Date) data[key] = value.toISOString().slice(0, 10);
+  }
+  return parseArticle(slug, data, parsed.content);
+}
+
 export function readArticlesSync(): Article[] {
   if (!fs.existsSync(ARTICLES_DIR)) return [];
   const files = fs.readdirSync(ARTICLES_DIR).filter((file) => file.endsWith(".mdx"));
-  const articles = files.map((file) => {
-    const slug = file.slice(0, -".mdx".length);
-    const raw = fs.readFileSync(path.join(ARTICLES_DIR, file), "utf8");
-    const parsed = matter(raw);
-    const data = parsed.data as Record<string, unknown>;
-    if (data.date instanceof Date) data.date = data.date.toISOString().slice(0, 10);
-    if (data.updated instanceof Date) data.updated = data.updated.toISOString().slice(0, 10);
-    return parseArticle(slug, data, parsed.content);
-  });
+  const articles = files.map((file) =>
+    parseArticleSource(file.slice(0, -".mdx".length), fs.readFileSync(path.join(ARTICLES_DIR, file), "utf8")),
+  );
   return articles.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug.localeCompare(b.slug)));
 }
 
@@ -153,10 +172,17 @@ export function articleLastModified(article: Pick<Article, "date" | "updated">):
   return article.updated ?? article.date;
 }
 
-export function publishedArticles(articles: readonly Article[] = readArticlesSync()): Article[] {
-  return articles.filter((article) => !article.draft);
+export function isArticlePublic(article: Pick<Article, "draft" | "publishAt">, now?: Date): boolean {
+  if (article.draft) return false;
+  if (!article.publishAt) return true;
+  if (!now) return false;
+  return article.publishAt <= brisbaneDate(now);
 }
 
-export function getPublishedArticle(slug: string): Article | undefined {
-  return publishedArticles().find((article) => article.slug === slug);
+export function publishedArticles(articles: readonly Article[] = readArticlesSync(), now?: Date): Article[] {
+  return articles.filter((article) => isArticlePublic(article, now));
+}
+
+export function getPublishedArticle(slug: string, now?: Date): Article | undefined {
+  return publishedArticles(readArticlesSync(), now).find((article) => article.slug === slug);
 }

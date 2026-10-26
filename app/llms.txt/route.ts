@@ -1,8 +1,10 @@
 import { publishedArticles, readArticlesSync } from "@/lib/articles";
+import { publishingInstant } from "@/lib/publishing-instant";
 import { topics } from "@/content/topics";
 import { absoluteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 
-export function GET() {
+export async function GET() {
+  const now = await publishingInstant();
   const lines = [
     `# ${SITE_NAME}`,
     "",
@@ -16,7 +18,7 @@ export function GET() {
     "",
     "## Guides",
     "",
-    ...publishedArticles(readArticlesSync()).map(
+    ...publishedArticles(readArticlesSync(), now).map(
       (article) => `- [${article.title}](${absoluteUrl(`/articles/${article.slug}`)}): ${article.description}`,
     ),
     "",
