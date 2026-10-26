@@ -181,6 +181,17 @@
   letter-spacing: -0.02em;
 }
 
+.prose-article aside h2 {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 1.25rem;
+  letter-spacing: normal;
+}
+
+.prose-article aside p {
+  margin: 0.5rem 0 0;
+}
+
 .prose-article p {
   margin: 0.9rem 0;
 }

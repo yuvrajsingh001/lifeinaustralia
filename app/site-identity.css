@@ -105,6 +105,7 @@ a:focus-visible,button:focus-visible,input:focus-visible { outline:3px solid var
 .article-page h1 { font-size:clamp(32px,4.5vw,48px); }
 .article-page .prose-article { font-size:17px; line-height:1.8; }
 .article-page .prose-article h2 { font-weight:800; font-size:28px; line-height:1.2; }
+.article-page .prose-article aside h2 { font-weight:650; font-size:1.25rem; line-height:1.3; margin:0; }
 .resource-search input { font-size:16px; min-height:50px; border-radius:8px; border-width:2px; }
 .resource-search button { font-size:15px; min-height:44px; }
 .source-callout { margin:35px 0 0; padding:26px; border:2px solid var(--brand-outline); border-radius:12px; background:var(--accent); }
