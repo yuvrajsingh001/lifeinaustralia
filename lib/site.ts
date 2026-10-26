@@ -29,6 +29,12 @@ export const SHOW_FINANCIAL_AFFILIATES = false;
 export const AMAZON_ASSOCIATE_DISCLOSURE =
   "As an Amazon Associate I earn from qualifying purchases";
 
+/**
+ * Placeholder until a real contact address is chosen.
+ * Shown as text on the privacy page. Do not put a personal student address here.
+ */
+export const PRIVACY_CONTACT_EMAIL = "ADD-CONTACT-EMAIL@lifeinaustralia.com.au";
+
 /** Day the official-link index was last reviewed. Shown on cards and the homepage. */
 export const LAST_CHECKED = "2026-10-24";
 
