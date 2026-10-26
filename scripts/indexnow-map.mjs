@@ -23,6 +23,30 @@ export function isDraftMarkdown(raw) {
   return /^draft:\s*true\s*$/m.test(frontmatter[1]);
 }
 
+/** Same calendar as `brisbaneDate` in lib/brisbane-date.ts. Brisbane does not use daylight saving. */
+export function brisbaneDate(now = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Australia/Brisbane",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(now);
+  const year = parts.find((part) => part.type === "year")?.value;
+  const month = parts.find((part) => part.type === "month")?.value;
+  const day = parts.find((part) => part.type === "day")?.value;
+  if (!year || !month || !day) throw new Error("Could not format the Brisbane date");
+  return `${year}-${month}-${day}`;
+}
+
+export function isUnpublishedMarkdown(raw, now = new Date()) {
+  if (isDraftMarkdown(raw)) return true;
+  const frontmatter = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!frontmatter) return true;
+  const publishAt = frontmatter[1].match(/^publishAt:\s*"?(\d{4}-\d{2}-\d{2})"?\s*$/m);
+  if (!publishAt) return false;
+  return publishAt[1] > brisbaneDate(now);
+}
+
 export function urlsForChangedPaths(files, { topicSlugs, publishedSlugs }) {
   const paths = new Set();
   const addAllTopics = () => {

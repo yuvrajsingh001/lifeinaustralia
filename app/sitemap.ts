@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { articleLastModified, publishedArticles, readArticles } from "@/lib/articles";
+import { publishingInstant } from "@/lib/publishing-instant";
 import { topics } from "@/content/topics";
 import { STATIC_PATHS } from "@/lib/routes";
 import { absoluteUrl, LAST_CHECKED } from "@/lib/site";
@@ -21,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  for (const article of publishedArticles(await readArticles())) {
+  for (const article of publishedArticles(await readArticles(), await publishingInstant())) {
     urls.push({
       url: absoluteUrl(`/articles/${article.slug}`),
       lastModified: articleLastModified(article),

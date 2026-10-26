@@ -2,7 +2,7 @@
 import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { STATIC_PATHS, absoluteUrls, isDraftMarkdown, urlsForChangedPaths } from "./indexnow-map.mjs";
+import { STATIC_PATHS, absoluteUrls, isUnpublishedMarkdown, urlsForChangedPaths } from "./indexnow-map.mjs";
 
 const KEY = /^[A-Za-z0-9-]{8,128}$/;
 
@@ -39,7 +39,7 @@ function publishedSlugs() {
   return fs
     .readdirSync(dir)
     .filter((file) => file.endsWith(".mdx"))
-    .filter((file) => !isDraftMarkdown(fs.readFileSync(path.join(dir, file), "utf8")))
+    .filter((file) => !isUnpublishedMarkdown(fs.readFileSync(path.join(dir, file), "utf8")))
     .map((file) => file.slice(0, -".mdx".length));
 }
 

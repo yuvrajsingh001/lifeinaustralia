@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArticleCard } from "@/components/article-card";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { publishedArticles, readArticles } from "@/lib/articles";
+import { publishingInstant } from "@/lib/publishing-instant";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE_NAME } from "@/lib/site";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function ArticlesPage() {
-  const articles = publishedArticles(await readArticles());
+  const articles = publishedArticles(await readArticles(), await publishingInstant());
 
   return (
     <div className="listing-page content-page">

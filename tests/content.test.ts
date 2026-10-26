@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { links } from "@/content/links";
 import { topics } from "@/content/topics";
-import { parseArticle, publishedArticles, readArticlesSync } from "@/lib/articles";
+import { isArticlePublic, parseArticle, publishedArticles, readArticlesSync } from "@/lib/articles";
+import { brisbaneDate } from "@/lib/brisbane-date";
 import { getVisibleLinks, isHiddenFinancialHref, validateLinkData } from "@/lib/links";
 import { findPersonalReferralCode } from "@/lib/referral-policy";
 import { AMAZON_ASSOCIATE_DISCLOSURE, SHOW_FINANCIAL_AFFILIATES } from "@/lib/site";
@@ -141,6 +142,39 @@ describe("article covers", () => {
     expect(parseArticle("updated-later", { ...base, updated: "2026-10-25" }, "Body copy.").updated).toBe("2026-10-25");
     expect(() => parseArticle("updated-blank", { ...base, updated: " " }, "Body copy.")).toThrow(/updated/);
     expect(() => parseArticle("updated-early", { ...base, updated: "2026-01-01" }, "Body copy.")).toThrow(/earlier/);
+  });
+
+  it("hides a future publishAt until that date in Brisbane", () => {
+    const eveningBefore = new Date("2026-11-01T13:30:00.000Z");
+    const justAfterMidnight = new Date("2026-11-01T14:30:00.000Z");
+    expect(brisbaneDate(eveningBefore)).toBe("2026-11-01");
+    expect(brisbaneDate(justAfterMidnight)).toBe("2026-11-02");
+
+    const scheduled = parseArticle(
+      "publish-at-note",
+      { ...base, draft: false, publishAt: "2026-11-02" },
+      "Body copy.",
+    );
+    expect(scheduled.publishAt).toBe("2026-11-02");
+    expect(isArticlePublic(scheduled, eveningBefore)).toBe(false);
+    expect(isArticlePublic(scheduled, justAfterMidnight)).toBe(true);
+    expect(publishedArticles([scheduled], eveningBefore)).toEqual([]);
+    expect(publishedArticles([scheduled], justAfterMidnight).map((article) => article.slug)).toEqual(["publish-at-note"]);
+
+    const open = parseArticle("publish-at-open", { ...base, draft: false }, "Body copy.");
+    expect(open.publishAt).toBeUndefined();
+    expect(isArticlePublic(open, eveningBefore)).toBe(true);
+
+    const stillDraft = parseArticle(
+      "publish-at-draft",
+      { ...base, draft: true, publishAt: "2020-01-01" },
+      "Body copy.",
+    );
+    expect(isArticlePublic(stillDraft, justAfterMidnight)).toBe(false);
+    expect(() => parseArticle("publish-at-blank", { ...base, publishAt: " " }, "Body copy.")).toThrow(/publishAt/);
+    expect(() => parseArticle("publish-at-bad", { ...base, publishAt: "2026-02-31" }, "Body copy.")).toThrow(
+      /real calendar date/,
+    );
   });
 
   it("requires alt text with a cover and rejects other hosts", () => {

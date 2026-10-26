@@ -65,6 +65,11 @@ export type Article = {
   date: string;
   /** Optional later review date, YYYY-MM-DD. Omit it and the published date stands. */
   updated?: string;
+  /**
+   * Optional first day the article may appear, YYYY-MM-DD in Australia/Brisbane.
+   * A future date stays hidden even when draft is false.
+   */
+  publishAt?: string;
   topic: TopicSlug;
   tags: string[];
   affiliateLinks: AffiliateLink[];

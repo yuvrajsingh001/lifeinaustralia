@@ -3,9 +3,9 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { readingSections, sectionArticles, type ReadingSection as Section } from "@/content/reading";
 import { OfferSidebar } from "@/components/offer-sidebar";
 
-export function ReadingSection({ section }: { section: Section }) {
+export async function ReadingSection({ section }: { section: Section }) {
   const data = readingSections[section];
-  const articles = sectionArticles(section);
+  const articles = await sectionArticles(section);
   return <section className="reading-section" aria-labelledby="reading-title">
     <div className="reading-heading"><div><p className="section-label">The Life in Australia reading list</p><h2 id="reading-title">{data.title}</h2><p>{data.intro}</p></div><Link href="/articles">All guides <ArrowRight size={18} aria-hidden="true" /></Link></div>
     <div className="reading-layout"><div className="reading-grid">{articles.map((article, index) => <Link href={`/articles/${article.slug}`} className={`reading-card reading-${section}`} key={article.slug}>

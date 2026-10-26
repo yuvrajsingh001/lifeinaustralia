@@ -15,7 +15,8 @@ import { STATIC_PATHS } from "@/lib/routes";
 import { absoluteUrl, CANONICAL_SITE_URL, getSiteUrl, LAST_CHECKED, SITE_NAME } from "@/lib/site";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, siteGraph } from "@/lib/structured-data";
 import { topics } from "@/content/topics";
-import { absoluteUrls, isDraftMarkdown, urlsForChangedPaths } from "../scripts/indexnow-map.mjs";
+import { brisbaneDate } from "@/lib/brisbane-date";
+import { absoluteUrls, brisbaneDate as indexNowBrisbaneDate, isDraftMarkdown, isUnpublishedMarkdown, urlsForChangedPaths } from "../scripts/indexnow-map.mjs";
 
 vi.mock("next/link", async () => {
   const { createElement } = await import("react");
@@ -159,7 +160,7 @@ describe("article byline", () => {
 
 describe("llms.txt and IndexNow", () => {
   it("serves a noindex llms.txt that names the topic pages", async () => {
-    const response = llmsTxt();
+    const response = await llmsTxt();
     expect(response.headers.get("x-robots-tag")).toBe("noindex");
     const body = await response.text();
     expect(body).toContain(SITE_NAME);
@@ -193,6 +194,12 @@ describe("llms.txt and IndexNow", () => {
     expect(paths).toContain("/articles/first-fortnight-brisbane");
     expect(paths).toContain("/about");
     expect(paths).not.toContain("/articles/draft-pipeline-fixture");
+    const beforePublishDay = new Date("2026-10-25T13:00:00.000Z");
+    const onPublishDay = new Date("2026-10-25T14:00:00.000Z");
+    expect(brisbaneDate(beforePublishDay)).toBe(indexNowBrisbaneDate(beforePublishDay));
+    expect(isUnpublishedMarkdown('---\ndraft: false\npublishAt: "2026-10-26"\n---\n', beforePublishDay)).toBe(true);
+    expect(isUnpublishedMarkdown("---\ndraft: false\npublishAt: 2026-10-26\n---\n", onPublishDay)).toBe(false);
+    expect(isUnpublishedMarkdown("---\ndraft: true\npublishAt: \"2020-01-01\"\n---\n", onPublishDay)).toBe(true);
     expect(absoluteUrls("https://lifeinaustralia.com.au", ["/"])).toEqual(["https://lifeinaustralia.com.au/"]);
     expect(getSiteUrl() === CANONICAL_SITE_URL || getSiteUrl().startsWith("https://")).toBe(true);
   });

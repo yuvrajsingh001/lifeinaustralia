@@ -11,15 +11,17 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FinanceWarning } from "@/components/finance-warning";
 import { JsonLd } from "@/components/json-ld";
 import { topics } from "@/content/topics";
-import { articleLastModified, publishedArticles, readArticles } from "@/lib/articles";
+import { articleLastModified, publishedArticles, readArticles, readArticlesSync } from "@/lib/articles";
+import { publishingInstant } from "@/lib/publishing-instant";
 import { pageMetadata } from "@/lib/metadata";
 import { absoluteUrl, OWNER } from "@/lib/site";
 import { articleJsonLd } from "@/lib/structured-data";
 
 export const instant = false;
 
-export function generateStaticParams() {
-  return publishedArticles().map((article) => ({ slug: article.slug }));
+export async function generateStaticParams() {
+  const now = await publishingInstant();
+  return publishedArticles(readArticlesSync(), now).map((article) => ({ slug: article.slug }));
 }
 
 export async function generateMetadata({
@@ -28,7 +30,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = publishedArticles(await readArticles()).find((item) => item.slug === slug);
+  const now = await publishingInstant();
+  const article = publishedArticles(await readArticles(), now).find((item) => item.slug === slug);
   if (!article) return {};
   return pageMetadata({
     title: article.title,
@@ -43,7 +46,8 @@ export async function generateMetadata({
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const article = publishedArticles(await readArticles()).find((item) => item.slug === slug);
+  const now = await publishingInstant();
+  const article = publishedArticles(await readArticles(), now).find((item) => item.slug === slug);
   if (!article) notFound();
   const topic = topics.find((item) => item.slug === article.topic);
   const readingSection = (["study", "work", "everyday"] as ReadingSection[]).find(section => article.tags.includes(`section-${section}`));
