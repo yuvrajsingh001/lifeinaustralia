@@ -95,7 +95,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </div>
       ) : null}
       <div className={readingSection ? "article-reading-layout mt-8" : "mt-8"}>
-        <div><ArticleBody source={article.body} affiliates={article.affiliateLinks} /></div>
+        <div><ArticleBody source={article.body} affiliates={article.affiliateLinks} bankingWarning={!topic?.finance} /></div>
         {readingSection ? <OfferSidebar section={readingSection} /> : null}
       </div>
       <AffiliateList links={article.affiliateLinks} />
