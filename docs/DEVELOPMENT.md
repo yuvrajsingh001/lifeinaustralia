@@ -151,6 +151,7 @@ draft: false
 | `tags` | yes | List of strings. Include `sample` only for format examples |
 | `affiliateLinks` | yes | List, possibly empty. Each item has `label`, `url`, and `category` of `product`, `telco`, or `financial` |
 | `draft` | yes | `true` or `false`. Drafts are excluded from the site, the sitemap, IndexNow, and the build’s static paths |
+| `publishAt` | no | Quoted `YYYY-MM-DD`, interpreted in Australia/Brisbane. A future date stays a 404, and stays out of the sitemap, `/llms.txt`, and the article index, even when `draft` is false. Omit it to publish on merge |
 | `coverImage` | no | A public path `/images/articles/<file>` whose file is in `public/images/articles/`, or an `https` URL on `images.unsplash.com` |
 | `coverAlt` | with a cover | Required non-empty string when `coverImage` is set. Omit it otherwise |
 | `coverCredit` | no | Attribution string. Allowed only when `coverImage` is set, and shown under the image |
@@ -163,7 +164,23 @@ Write the body in Markdown. Links become `ExternalLink`. A financial affiliate i
 
 `content/articles/draft-pipeline-fixture.mdx` is a draft on purpose, and so is `content/articles/your-first-week-in-australia-7-things-to-sort-out.mdx`. `content/articles/first-fortnight-brisbane.mdx` is the sample post and is labelled as one.
 
-A pipeline can drop a new `.mdx` file into `content/articles` with that frontmatter. Invalid frontmatter fails `npm test` and `npm run build`. Older files that do not set `updated` still parse.
+Invalid frontmatter fails `npm test` and `npm run build`. Older files that do not set `updated` or `publishAt` still parse.
+
+## Publish an article
+
+Nothing goes live until Yuvraj merges a pull request into `main`. Vercel deploys production from `main` only. Do not add a workflow that pushes to `main`.
+
+Each article has its own branch, `article/<slug>`, and its own pull request against `main`. The pull request is where `draft` becomes `false`, or where `publishAt` is set. Merging is what publishes it. A preview deployment of that pull request shows the page as readers will see it, because the preview runs the same code. A future `publishAt` is still hidden on the preview, so the rendered page matches production.
+
+There is no bot that flips `draft` after the merge. The diff itself is the publish switch, which keeps the review on the pull request.
+
+A daily GitHub Action, `.github/workflows/scheduled-publish.yml`, runs at 06:00 Australia/Brisbane (20:00 UTC; Brisbane does not use daylight saving). It POSTs to the Vercel Deploy Hook in the repository secret `VERCEL_DEPLOY_HOOK_URL`. `publishAt` is decided when the site is built, so that rebuild is what lets an article whose date has arrived leave the 404 state and enter the sitemap. If the secret is missing, the action skips with a notice and does not fail. Create the hook in the Vercel project (Settings → Git → Deploy Hooks) for the production branch, then add the URL as that secret. You can also run the action by hand with “Run workflow”.
+
+`.github/workflows/article-checks.yml` runs on every pull request that touches `content/` or `public/images/articles/`. It calls `npm run check:articles`, which validates changed articles with `parseArticle` in `lib/articles.ts` (the same frontmatter and cover rules as the build; this repo does not use zod). It requests every external link in those articles, retrying three times. HTTP 403, 429, and other bot blocks are warnings. The check fails only on HTTP 404, HTTP 410, or a DNS failure. An `affiliateLinks` entry is listed in the job summary. A visible one is already disclosed by the commercial-links block on the article. A sponsored-looking URL that is not an affiliate link fails unless the article text discloses it.
+
+`npm run check:articles` reads the diff against `origin/main`. Set `ARTICLE_CHECK_ROOT` to point it at another checkout.
+
+Vercel preview deployments come from the Vercel GitHub integration, which already posts a deployment status on commits. This repo does not need a second host.
 
 ## Tests
 

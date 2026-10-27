@@ -1,5 +1,5 @@
 import { ExternalLink } from "@/components/external-link";
-import { AMAZON_ASSOCIATE_DISCLOSURE } from "@/lib/site";
+import { AMAZON_ASSOCIATE_DISCLOSURE, COMMERCIAL_LINKS_DISCLOSURE } from "@/lib/site";
 import type { AffiliateLink } from "@/lib/types";
 import { isAffiliateVisible } from "@/lib/visibility";
 
@@ -17,9 +17,7 @@ export function AffiliateList({ links }: { links: readonly AffiliateLink[] }) {
   return (
     <aside className="mt-10 rounded-2xl border border-border bg-card px-5 py-5">
       <h2 className="font-heading text-2xl tracking-tight">Commercial links</h2>
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        These are not official sources. A referral link may earn a commission, which does not change the price you pay.
-      </p>
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{COMMERCIAL_LINKS_DISCLOSURE}</p>
       <ul className="mt-4 space-y-3">
         {visible.map((link) => (
           <li key={link.url} className="flex flex-wrap items-center gap-2">
