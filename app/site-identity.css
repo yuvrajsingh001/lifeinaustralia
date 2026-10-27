@@ -179,3 +179,6 @@ html.dark[data-home-look] { --foreground:#f4f6ff; --card-foreground:#f4f6ff; --b
  .brand-logo-variants section { min-width:0; }
  .brand-logo-variants .brand-wordmark { font-size:20px; }
 }
+
+.site-search-panel { position:relative; max-height:min(560px,calc(100dvh - 90px)); overflow-y:auto; overscroll-behavior:contain; border-top:1px solid var(--border); background:var(--background); color:var(--foreground); scrollbar-gutter:stable; }
+@media(max-width:360px) { .site-header > div:first-child { padding-inline:10px; } }

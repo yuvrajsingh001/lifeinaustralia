@@ -67,6 +67,11 @@ export function PrivacyBody() {
         so the page can be delivered. That processing is covered by Vercel’s own terms.
       </p>
       <p>
+        We use Vercel Web Analytics to understand site visits and page views through aggregate statistics, including
+        referring websites, device types and approximate locations. This analytics service does not use analytics
+        cookies. Read <ExternalLink href="https://vercel.com/docs/analytics/privacy-policy" className="underline underline-offset-4">Vercel’s analytics privacy information</ExternalLink> for details.
+      </p>
+      <p>
         When newsletter subscriptions are available, the subscribe link opens a separate provider’s signup page.
         Details you enter there are handled by that provider under its own privacy notice. No email is collected by
         the preview page. Referral links do not give {SITE_NAME} your account at the other site.

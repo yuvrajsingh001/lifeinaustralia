@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
@@ -6,6 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
 import { absoluteUrl, getSiteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import { siteGraph } from "@/lib/structured-data";
+import { getSearchEntries } from "@/lib/search-index";
 import "./globals.css";
 import "./site-identity.css";
 
@@ -37,7 +39,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const searchEntries = await getSearchEntries();
   return (
     <html
       lang="en-AU"
@@ -49,13 +52,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Link href="#content" className="skip-link">
             Skip to content
           </Link>
-          <SiteHeader />
+          <SiteHeader searchEntries={searchEntries} />
           <main id="content" className="flex-1">
             {children}
           </main>
           <SiteFooter />
           <JsonLd data={siteGraph()} />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
