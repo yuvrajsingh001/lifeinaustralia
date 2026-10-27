@@ -28,6 +28,26 @@ Copy `.env.example` to `.env.local` when you need the IndexNow key. `.env.local`
 
 Topic pages and published articles are statically generated. A slug that is not in the build, including a draft article, is a 404.
 
+## Newsletter
+
+The Life Letter form is on the homepage, after each published guide, and on `/newsletter`.
+
+1. In Vercel, open the project, then **Settings → Environment Variables**.
+2. Add `BEEHIIV_API_KEY` and `BEEHIIV_PUBLICATION_ID` for **Production** and **Preview**. Do not use a `NEXT_PUBLIC_` name. The key would ship in the browser.
+3. Redeploy. The page chooses its signup mode when it is built.
+
+The API key is created under Beehiiv **Settings → API** (Workspace Settings → Create New API Key). It is shown once. The publication id looks like `pub_00000000-0000-0000-0000-000000000000`. Copy it from the publication settings, or from `GET https://api.beehiiv.com/v2/publications`.
+
+Beehiiv’s Free plan includes the REST API except the Send API. Creating a subscription does not need the Send API. Free has a low API rate limit. Create a string custom field named `Interest` before launch. Beehiiv discards a custom field that does not already exist and still creates the subscription. The same choice is always sent as `utm_medium` (`student`, `graduate-485`, `working-holiday`, `other`, or `unspecified`). `utm_source` is `life-in-australia` and `utm_campaign` is the placement (`home`, `article`, or `newsletter`).
+
+Each API signup sends `double_opt_override: "on"`, so that request asks the person to confirm even if the publication default is off. Also turn double opt-in on in the Beehiiv publication settings. Embeds and hosted pages do not send that override, so the publication setting is what makes those paths confirm too. `reactivate_existing` is false, so an old unsubscribe is not silently reversed.
+
+If the API variables are missing, or the publication id is not a `pub_` UUID, the public `NEXT_PUBLIC_NEWSLETTER_SIGNUP_URL` is the fallback. An `https` URL on `embeds.beehiiv.com` or `subscribe-forms.beehiiv.com` is shown in an iframe. Any other `https` URL gets a small form that opens it with `email` and `interest`. If that variable is empty as well, the site says the letter is coming soon and does not collect an email. When both the API variables and the public URL are set, the API form is used.
+
+The route is `POST /api/newsletter`. It checks the email, ignores a filled honeypot (`company_website`) with the same success message and no Beehiiv call, and allows 5 real attempts per IP address per 10 minutes. The counter is in memory. On Vercel each instance has its own counter, and a cold start clears it. It is not a global limit. Provider error bodies are not returned to the browser. A failed provider call is logged by HTTP status only.
+
+The sentence beside the button is the consent line and links to `/privacy`. The privacy page is general template text, not legal advice. Replace `PRIVACY_CONTACT_EMAIL` in `lib/site.ts` before relying on it. The consent line says “weekly”. Other pages still describe The Life Letter as monthly. Decide which cadence is true before launch.
+
 ## Search Console and Bing
 
 The domain has to resolve before either tool can verify it.
@@ -131,6 +151,7 @@ draft: false
 | `tags` | yes | List of strings. Include `sample` only for format examples |
 | `affiliateLinks` | yes | List, possibly empty. Each item has `label`, `url`, and `category` of `product`, `telco`, or `financial` |
 | `draft` | yes | `true` or `false`. Drafts are excluded from the site, the sitemap, IndexNow, and the build’s static paths |
+| `publishAt` | no | Quoted `YYYY-MM-DD`, interpreted in Australia/Brisbane. A future date stays a 404, and stays out of the sitemap, `/llms.txt`, and the article index, even when `draft` is false. Omit it to publish on merge |
 | `coverImage` | no | A public path `/images/articles/<file>` whose file is in `public/images/articles/`, or an `https` URL on `images.unsplash.com` |
 | `coverAlt` | with a cover | Required non-empty string when `coverImage` is set. Omit it otherwise |
 | `coverCredit` | no | Attribution string. Allowed only when `coverImage` is set, and shown under the image |
@@ -143,7 +164,23 @@ Write the body in Markdown. Links become `ExternalLink`. A financial affiliate i
 
 `content/articles/draft-pipeline-fixture.mdx` is a draft on purpose, and so is `content/articles/your-first-week-in-australia-7-things-to-sort-out.mdx`. `content/articles/first-fortnight-brisbane.mdx` is the sample post and is labelled as one.
 
-A pipeline can drop a new `.mdx` file into `content/articles` with that frontmatter. Invalid frontmatter fails `npm test` and `npm run build`. Older files that do not set `updated` still parse.
+Invalid frontmatter fails `npm test` and `npm run build`. Older files that do not set `updated` or `publishAt` still parse.
+
+## Publish an article
+
+Nothing goes live until Yuvraj merges a pull request into `main`. Vercel deploys production from `main` only. Do not add a workflow that pushes to `main`.
+
+Each article has its own branch, `article/<slug>`, and its own pull request against `main`. The pull request is where `draft` becomes `false`, or where `publishAt` is set. Merging is what publishes it. A preview deployment of that pull request shows the page as readers will see it, because the preview runs the same code. A future `publishAt` is still hidden on the preview, so the rendered page matches production.
+
+There is no bot that flips `draft` after the merge. The diff itself is the publish switch, which keeps the review on the pull request.
+
+A daily GitHub Action, `.github/workflows/scheduled-publish.yml`, runs at 06:00 Australia/Brisbane (20:00 UTC; Brisbane does not use daylight saving). It POSTs to the Vercel Deploy Hook in the repository secret `VERCEL_DEPLOY_HOOK_URL`. `publishAt` is decided when the site is built, so that rebuild is what lets an article whose date has arrived leave the 404 state and enter the sitemap. If the secret is missing, the action skips with a notice and does not fail. Create the hook in the Vercel project (Settings → Git → Deploy Hooks) for the production branch, then add the URL as that secret. You can also run the action by hand with “Run workflow”.
+
+`.github/workflows/article-checks.yml` runs on every pull request that touches `content/` or `public/images/articles/`. It calls `npm run check:articles`, which validates changed articles with `parseArticle` in `lib/articles.ts` (the same frontmatter and cover rules as the build; this repo does not use zod). It requests every external link in those articles, retrying three times. HTTP 403, 429, and other bot blocks are warnings. The check fails only on HTTP 404, HTTP 410, or a DNS failure. An `affiliateLinks` entry is listed in the job summary. A visible one is already disclosed by the commercial-links block on the article. A sponsored-looking URL that is not an affiliate link fails unless the article text discloses it.
+
+`npm run check:articles` reads the diff against `origin/main`. Set `ARTICLE_CHECK_ROOT` to point it at another checkout.
+
+Vercel preview deployments come from the Vercel GitHub integration, which already posts a deployment status on commits. This repo does not need a second host.
 
 ## Tests
 
@@ -152,4 +189,4 @@ npm test
 npm run lint
 ```
 
-They cover the link component’s `rel`, the link index, hidden financial affiliates, the referral-code ban, draft articles, cover images, the optional `updated` date, the Amazon sentence, raw `<a>` tags, `robots.txt`, the sitemap, and JSON-LD.
+They cover the link component’s `rel`, the link index, hidden financial affiliates, the referral-code ban, draft articles, cover images, the optional `updated` date, the Amazon sentence, raw `<a>` tags, `robots.txt`, the sitemap, JSON-LD, and the newsletter signup route.

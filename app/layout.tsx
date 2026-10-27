@@ -10,6 +10,7 @@ import { siteGraph } from "@/lib/structured-data";
 import { getSearchEntries } from "@/lib/search-index";
 import "./globals.css";
 import "./site-identity.css";
+import "./newsletter-signup.css";
 
 const siteUrl = getSiteUrl();
 

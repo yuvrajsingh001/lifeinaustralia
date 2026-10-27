@@ -1,0 +1,37 @@
+name: Scheduled publish
+
+on:
+  schedule:
+    # 20:00 UTC is 06:00 in Australia/Brisbane (AEST, UTC+10, no daylight saving).
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: none
+
+jobs:
+  deploy:
+    name: Redeploy production
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post to the Vercel deploy hook
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$VERCEL_DEPLOY_HOOK_URL" ]; then
+            echo "::notice title=Scheduled publish skipped::VERCEL_DEPLOY_HOOK_URL is not set. Add a Vercel production deploy hook as that repository secret. No deploy was requested."
+            {
+              echo "### Scheduled publish skipped"
+              echo ""
+              echo "The repository secret \`VERCEL_DEPLOY_HOOK_URL\` is missing, so this run did not ask Vercel to redeploy."
+              echo "Add a production Deploy Hook from the Vercel project and store the URL in that secret."
+              echo "The hook is what rebuilds the site on the morning an article's \`publishAt\` date arrives in Australia/Brisbane."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          curl --silent --show-error --fail-with-body --request POST --output /tmp/vercel-hook-response.txt --url "$VERCEL_DEPLOY_HOOK_URL"
+          {
+            echo "### Scheduled publish"
+            echo ""
+            echo "Posted to the Vercel deploy hook. Production will rebuild so an article whose \`publishAt\` is today in Australia/Brisbane can leave the 404 state."
+          } >> "$GITHUB_STEP_SUMMARY"

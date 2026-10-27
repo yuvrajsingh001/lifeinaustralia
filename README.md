@@ -38,7 +38,7 @@ Electric blue, lemon, coral and lilac, with bold sans-serif type and readable mo
 
 Official links name their source and review date. Guides link back to primary sources. General information does not consider individual circumstances; read the [disclaimer](https://lifeinaustralia.com.au/disclaimer).
 
-Sample brand placements are explicitly unsponsored. Real commercial links are labelled separately. Financial affiliate links remain disabled. The monthly Life Letter is a preview until a signup provider is configured.
+Sample brand placements are explicitly unsponsored. Real commercial links are labelled separately. Financial affiliate links remain disabled. The Life Letter is the email update for new arrivals. It appears on the homepage, at the end of each guide, and on its own page.
 
 ## Development
 

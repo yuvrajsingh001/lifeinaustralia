@@ -1,4 +1,5 @@
-import { publishedArticles } from "@/lib/articles";
+import { publishedArticles, readArticlesSync } from "@/lib/articles";
+import { publishingInstant } from "@/lib/publishing-instant";
 
 export type ReadingSection = "study" | "work" | "everyday";
 const leadGuides: Record<ReadingSection, readonly string[]> = {
@@ -12,7 +13,8 @@ export const readingSections = {
   everyday: { title: "Make yourself at home.", intro: "A room, a routine and a weekend to look forward to. Guides to the everyday side of living in Australia.", topics: ["housing", "banking", "health", "transport"] },
 } as const;
 
-export function sectionArticles(section: ReadingSection) {
+export async function sectionArticles(section: ReadingSection) {
+  const now = await publishingInstant();
   const rank = (slug: string) => { const index = leadGuides[section].indexOf(slug); return index === -1 ? 99 : index; };
-  return publishedArticles().filter(article => article.tags.includes(`section-${section}`)).sort((a,b) => rank(a.slug) - rank(b.slug));
+  return publishedArticles(readArticlesSync(), now).filter(article => article.tags.includes(`section-${section}`)).sort((a,b) => rank(a.slug) - rank(b.slug));
 }
