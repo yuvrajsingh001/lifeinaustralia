@@ -4,7 +4,7 @@ import { PrivacyBody } from "@/components/legal-copy";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE_NAME } from "@/lib/site";
 
-const description = `How ${SITE_NAME} handles site visits, newsletter previews and links to external services.`;
+const description = `How ${SITE_NAME} handles newsletter signups, site visits and links to external services.`;
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy",

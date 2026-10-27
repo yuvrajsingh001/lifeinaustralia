@@ -28,6 +28,26 @@ Copy `.env.example` to `.env.local` when you need the IndexNow key. `.env.local`
 
 Topic pages and published articles are statically generated. A slug that is not in the build, including a draft article, is a 404.
 
+## Newsletter
+
+The Life Letter form is on the homepage, after each published guide, and on `/newsletter`.
+
+1. In Vercel, open the project, then **Settings → Environment Variables**.
+2. Add `BEEHIIV_API_KEY` and `BEEHIIV_PUBLICATION_ID` for **Production** and **Preview**. Do not use a `NEXT_PUBLIC_` name. The key would ship in the browser.
+3. Redeploy. The page chooses its signup mode when it is built.
+
+The API key is created under Beehiiv **Settings → API** (Workspace Settings → Create New API Key). It is shown once. The publication id looks like `pub_00000000-0000-0000-0000-000000000000`. Copy it from the publication settings, or from `GET https://api.beehiiv.com/v2/publications`.
+
+Beehiiv’s Free plan includes the REST API except the Send API. Creating a subscription does not need the Send API. Free has a low API rate limit. Create a string custom field named `Interest` before launch. Beehiiv discards a custom field that does not already exist and still creates the subscription. The same choice is always sent as `utm_medium` (`student`, `graduate-485`, `working-holiday`, `other`, or `unspecified`). `utm_source` is `life-in-australia` and `utm_campaign` is the placement (`home`, `article`, or `newsletter`).
+
+Each API signup sends `double_opt_override: "on"`, so that request asks the person to confirm even if the publication default is off. Also turn double opt-in on in the Beehiiv publication settings. Embeds and hosted pages do not send that override, so the publication setting is what makes those paths confirm too. `reactivate_existing` is false, so an old unsubscribe is not silently reversed.
+
+If the API variables are missing, or the publication id is not a `pub_` UUID, the public `NEXT_PUBLIC_NEWSLETTER_SIGNUP_URL` is the fallback. An `https` URL on `embeds.beehiiv.com` or `subscribe-forms.beehiiv.com` is shown in an iframe. Any other `https` URL gets a small form that opens it with `email` and `interest`. If that variable is empty as well, the site says the letter is coming soon and does not collect an email. When both the API variables and the public URL are set, the API form is used.
+
+The route is `POST /api/newsletter`. It checks the email, ignores a filled honeypot (`company_website`) with the same success message and no Beehiiv call, and allows 5 real attempts per IP address per 10 minutes. The counter is in memory. On Vercel each instance has its own counter, and a cold start clears it. It is not a global limit. Provider error bodies are not returned to the browser. A failed provider call is logged by HTTP status only.
+
+The sentence beside the button is the consent line and links to `/privacy`. The privacy page is general template text, not legal advice. Replace `PRIVACY_CONTACT_EMAIL` in `lib/site.ts` before relying on it. The consent line says “weekly”. Other pages still describe The Life Letter as monthly. Decide which cadence is true before launch.
+
 ## Search Console and Bing
 
 The domain has to resolve before either tool can verify it.
@@ -169,4 +189,4 @@ npm test
 npm run lint
 ```
 
-They cover the link component’s `rel`, the link index, hidden financial affiliates, the referral-code ban, draft articles, `publishAt` filtering in Australia/Brisbane, cover images, the optional `updated` date, the Amazon sentence, raw `<a>` tags, `robots.txt`, the sitemap, and JSON-LD.
+They cover the link component’s `rel`, the link index, hidden financial affiliates, the referral-code ban, draft articles, cover images, the optional `updated` date, the Amazon sentence, raw `<a>` tags, `robots.txt`, the sitemap, JSON-LD, and the newsletter signup route.

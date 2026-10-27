@@ -25,7 +25,7 @@ Uber Eats and DoorDash placements are demonstration content. They use public Aus
 Real affiliate links remain labelled and separate from official resources. Never invent savings, earnings, testimonials or audience numbers. Existing financial-affiliate visibility controls remain in place.
 
 ## Newsletter
-The Life Letter is the monthly publication. Its preview is available at /newsletter. Set NEXT_PUBLIC_NEWSLETTER_SIGNUP_URL to a public HTTPS hosted signup page and rebuild to enable subscriptions. Until then, show the preview state and collect no emails.
+The Life Letter preview is at /newsletter. Signup uses the Beehiiv API when BEEHIIV_API_KEY and BEEHIIV_PUBLICATION_ID are set. Otherwise NEXT_PUBLIC_NEWSLETTER_SIGNUP_URL is a public HTTPS embed or hosted form. If neither is set, show a coming-soon state and collect no email. API signups send double opt-in on. See docs/DEVELOPMENT.md.
 
 ## Assets
 Editable SVGs and PNG exports are included for the mark, primary logo, reversed logo, social avatar, social cover and brand overview. Regenerate PNGs using scripts/export-brand-assets.mjs after editing the SVG sources.

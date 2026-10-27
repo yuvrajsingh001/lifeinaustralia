@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Mark } from "@/components/logo";
-import { NewsletterAction } from "@/components/newsletter-panel";
+import { NewsletterSignup } from "@/components/newsletter-signup";
 import { pageMetadata } from "@/lib/metadata";
 import "../community.css";
 
@@ -12,7 +12,7 @@ export default function NewsletterPage() {
   return (
     <div className="community-page">
       <Breadcrumbs items={[{name:"Home",path:"/"},{name:"The Life Letter",path:"/newsletter"}]} />
-      <header className="community-heading"><p className="community-kicker">Guides / Finds / Updates</p><h1>The Life Letter.</h1><p>A monthly roundup of practical guides, useful services and everyday discoveries from Life in Australia.</p><NewsletterAction preview /></header>
+      <header className="community-heading"><p className="community-kicker">Guides / Finds / Updates</p><h1>The Life Letter.</h1><p>A monthly roundup of practical guides, useful services and everyday discoveries from Life in Australia.</p><NewsletterSignup source="newsletter" /></header>
       <article className="letter-preview" aria-labelledby="preview-title">
         <div className="letter-preview-header"><Mark /><span>LIFE IN AUSTRALIA </span><span className="preview-badge">Preview edition</span></div>
         <p className="community-kicker">A taste of what’s to come</p><h2 id="preview-title">Getting settled,<br /><em>one thing at a time.</em></h2>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ExternalLink } from "@/components/external-link";
-import { AMAZON_ASSOCIATE_DISCLOSURE, SITE_NAME } from "@/lib/site";
+import { AMAZON_ASSOCIATE_DISCLOSURE, PRIVACY_CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
 export function DisclaimerBody() {
   return (
@@ -59,17 +59,28 @@ export function PrivacyBody() {
   return (
     <div className="space-y-4 text-base leading-relaxed">
       <p>
-        This version of {SITE_NAME} has no accounts or contact form. Newsletter previews can be read without giving
-        us your email. The site does not set analytics cookies or ask for your visa or tax file number.
+        This page is general template text, not legal advice. Replace the contact address before you rely on it.
+      </p>
+      <p>
+        If you subscribe, {SITE_NAME} collects your email address and, if you choose one, an optional interest
+        (Student, 485 graduate, Working holiday, or Other). Basic analytics of the letter, such as whether it was
+        opened, are collected too. The site does not ask for your visa or tax file number, and it does not create an
+        account. When subscriptions are not open yet, the page collects no email.
+      </p>
+      <p>
+        The email and interest are used to send the guide you asked for and to see which starting points are useful.
+        A confirmation email is sent before you are added. You can unsubscribe from a link in any letter. To ask for
+        deletion of your details, email <span>{PRIVACY_CONTACT_EMAIL}</span>.
+      </p>
+      <p>
+        Beehiiv, a company in the United States, stores the subscription and sends the letter. When you use the form
+        on this site, the signup is passed to Beehiiv. When a Beehiiv page is used instead, you enter your email
+        there.
       </p>
       <p>
         The site is hosted on Vercel. Like most hosts, Vercel receives technical request data, such as an IP address,
-        so the page can be delivered. That processing is covered by Vercel’s own terms.
-      </p>
-      <p>
-        When newsletter subscriptions are available, the subscribe link opens a separate provider’s signup page.
-        Details you enter there are handled by that provider under its own privacy notice. No email is collected by
-        the preview page. Referral links do not give {SITE_NAME} your account at the other site.
+        so the page can be delivered. {SITE_NAME} does not set its own analytics cookies. Referral links do not give{" "}
+        {SITE_NAME} your account at the other site.
       </p>
     </div>
   );

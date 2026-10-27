@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AffiliateList } from "@/components/affiliate-list";
+import { NewsletterSignup } from "@/components/newsletter-signup";
 import { ArticleBody } from "@/components/article-body";
 import { ArticleByline } from "@/components/article-byline";
 import { ArticleCover } from "@/components/article-cover";
@@ -99,6 +100,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         {readingSection ? <OfferSidebar section={readingSection} /> : null}
       </div>
       <AffiliateList links={article.affiliateLinks} />
+      <NewsletterSignup source="article" />
       <JsonLd data={articleJsonLd(article)} />
     </article>
   );
