@@ -34,7 +34,7 @@ export const AMAZON_ASSOCIATE_DISCLOSURE =
  * Shown as text on the privacy page. Do not put a personal student address here.
  */
 export const PRIVACY_CONTACT_EMAIL = "ADD-CONTACT-EMAIL@lifeinaustralia.com.au";
-=======
+
 /** Shown with every visible article affiliate link. The article checker treats this as the disclosure. */
 export const COMMERCIAL_LINKS_DISCLOSURE =
   "These are not official sources. A referral link may earn a commission, which does not change the price you pay.";
