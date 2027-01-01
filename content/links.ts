@@ -538,6 +538,16 @@ export const links: ResourceLink[] = [
     checklistOrder: 1,
   },
   {
+    id: "oshc-open-data-compare",
+    title: "HealthCoverCompare OSHC & 485 refund guide",
+    url: "https://healthcovercompare.com.au/oshc-compare/",
+    summary: "Side-by-side Condition 8501 comparison of the Deed-approved OSHC insurers and pro-rata refund rules when moving from subclass 500 to 485. Independent open-data tool, not an official government page.",
+    source: "HealthCoverCompare Australia",
+    topic: "health",
+    group: "Overseas student health cover",
+    category: "product",
+  },
+  {
     id: "medicare-enrol",
     title: "Enrolling in Medicare",
     url: "https://www.servicesaustralia.gov.au/enrolling-medicare?context=60092",
@@ -566,6 +576,16 @@ export const links: ResourceLink[] = [
     topic: "health",
     group: "Medicare",
     category: "official",
+  },
+  {
+    id: "medicare-rebate-mls-calculator",
+    title: "Medicare rebate, Safety Net & MLS calculator",
+    url: "https://healthcovercompare.com.au/medicare-rebate-calculator/",
+    summary: "Calculates 2027 Medicare Benefits Schedule item rebates, out-of-pocket gaps, and Medicare Levy Surcharge tiers without asking for an email or phone number.",
+    source: "HealthCoverCompare Australia",
+    topic: "health",
+    group: "Medicare",
+    category: "product",
   },
   {
     id: "study-australia",
